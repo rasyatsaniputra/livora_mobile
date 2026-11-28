@@ -93,8 +93,30 @@ class ApiClient {
       return ApiException(ApiExceptionKind.timeout, cause: e);
     }
     if (status != null && status >= 500) {
-      return ApiException(ApiExceptionKind.server, statusCode: status, cause: e);
+      return ApiException(
+        ApiExceptionKind.server,
+        statusCode: status,
+        serverMessage: _serverMessage(e),
+        cause: e,
+      );
     }
-    return ApiException(ApiExceptionKind.request, statusCode: status, cause: e);
+    return ApiException(
+      ApiExceptionKind.request,
+      statusCode: status,
+      serverMessage: _serverMessage(e),
+      cause: e,
+    );
+  }
+
+  /// Alasan spesifik dari envelope error Soundtix
+  /// `{success: false, error_code, message, ...}` — tampil untuk penolakan
+  /// voucher/kuota; kosong bila respons bukan objek atau tanpa pesan.
+  String? _serverMessage(DioException e) {
+    final data = e.response?.data;
+    if (data is! Map) return null;
+    final message = data['message'];
+    if (message is! String) return null;
+    final trimmed = message.trim();
+    return trimmed.isEmpty ? null : trimmed;
   }
 }
