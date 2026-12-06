@@ -277,5 +277,58 @@
   "ticketDetailTransferInvalid": "Nama pemegang minimal 2 karakter.",
   "ticketDetailTransferSuccess": "Pemegang tiket diperbarui.",
   "ticketDetailTransferDisabledHint": "Tiket yang sudah dipakai/dibatalkan tidak dapat dialihkan.",
-  "ticketDetailQrPayloadLabel": "QR payload"
+  "ticketDetailQrPayloadLabel": "QR payload",
+  "historyTitle": "Riwayat pesanan",
+  "historyRetry": "Coba lagi",
+  "historyRefresh": "Segarkan riwayat",
+  "historyEmptyTitle": "Belum ada pesanan",
+  "historyEmptyBody": "Pesanan kamu akan muncul di sini setelah checkout.",
+  "historyBrowseCatalog": "Jelajahi katalog",
+  "historyStatusPaid": "Lunas",
+  "historyStatusPending": "Menunggu bayar",
+  "historyStatusCancelled": "Dibatalkan",
+  "historyStatusExpired": "Kedaluwarsa",
+  "historyStatusRefunded": "Dana kembali",
+  "historyStatusUnknown": "Status tidak diketahui",
+  "historyItemsSummary": "{count} item",
+  "@historyItemsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyDetailTitle": "Detail pesanan",
+  "historyDetailRetry": "Coba lagi",
+  "historyDetailItems": "Rincian tiket",
+  "historyDetailDeadline": "Batas pembayaran {deadline}",
+  "@historyDetailDeadline": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailReceipt": "Lihat kuitansi",
+  "historyDetailReceiptReload": "Muat ulang kuitansi",
+  "historyDetailReceiptLoading": "Memuat kuitansi…",
+  "historyDetailReceiptTitle": "Kuitansi pembayaran",
+  "historyDetailPaymentMethod": "{method} • {channel}",
+  "@historyDetailPaymentMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      },
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailResend": "Kirim ulang e-tiket ke email",
+  "historyDetailResending": "Mengirim ulang…",
+  "historyDetailResendTitle": "Kirim ulang e-tiket?",
+  "historyDetailResendBody": "E-tiket dan kuitansi akan dikirim ulang ke email kamu.",
+  "historyDetailResendYes": "Kirim ulang",
+  "historyDetailResendNo": "Batal",
+  "historyDetailResendSuccess": "E-tiket berhasil dikirim ulang ke email kamu."
 }

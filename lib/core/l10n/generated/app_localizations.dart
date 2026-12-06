@@ -1267,6 +1267,180 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'QR payload'**
   String get ticketDetailQrPayloadLabel;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat pesanan'**
+  String get historyTitle;
+
+  /// No description provided for @historyRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get historyRetry;
+
+  /// No description provided for @historyRefresh.
+  ///
+  /// In id, this message translates to:
+  /// **'Segarkan riwayat'**
+  String get historyRefresh;
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada pesanan'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptyBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesanan kamu akan muncul di sini setelah checkout.'**
+  String get historyEmptyBody;
+
+  /// No description provided for @historyBrowseCatalog.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelajahi katalog'**
+  String get historyBrowseCatalog;
+
+  /// No description provided for @historyStatusPaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Lunas'**
+  String get historyStatusPaid;
+
+  /// No description provided for @historyStatusPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu bayar'**
+  String get historyStatusPending;
+
+  /// No description provided for @historyStatusCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get historyStatusCancelled;
+
+  /// No description provided for @historyStatusExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Kedaluwarsa'**
+  String get historyStatusExpired;
+
+  /// No description provided for @historyStatusRefunded.
+  ///
+  /// In id, this message translates to:
+  /// **'Dana kembali'**
+  String get historyStatusRefunded;
+
+  /// No description provided for @historyStatusUnknown.
+  ///
+  /// In id, this message translates to:
+  /// **'Status tidak diketahui'**
+  String get historyStatusUnknown;
+
+  /// No description provided for @historyItemsSummary.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} item'**
+  String historyItemsSummary(int count);
+
+  /// No description provided for @historyDetailTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Detail pesanan'**
+  String get historyDetailTitle;
+
+  /// No description provided for @historyDetailRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get historyDetailRetry;
+
+  /// No description provided for @historyDetailItems.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian tiket'**
+  String get historyDetailItems;
+
+  /// No description provided for @historyDetailDeadline.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas pembayaran {deadline}'**
+  String historyDetailDeadline(String deadline);
+
+  /// No description provided for @historyDetailReceipt.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat kuitansi'**
+  String get historyDetailReceipt;
+
+  /// No description provided for @historyDetailReceiptReload.
+  ///
+  /// In id, this message translates to:
+  /// **'Muat ulang kuitansi'**
+  String get historyDetailReceiptReload;
+
+  /// No description provided for @historyDetailReceiptLoading.
+  ///
+  /// In id, this message translates to:
+  /// **'Memuat kuitansi…'**
+  String get historyDetailReceiptLoading;
+
+  /// No description provided for @historyDetailReceiptTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kuitansi pembayaran'**
+  String get historyDetailReceiptTitle;
+
+  /// No description provided for @historyDetailPaymentMethod.
+  ///
+  /// In id, this message translates to:
+  /// **'{method} • {channel}'**
+  String historyDetailPaymentMethod(String method, String channel);
+
+  /// No description provided for @historyDetailResend.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim ulang e-tiket ke email'**
+  String get historyDetailResend;
+
+  /// No description provided for @historyDetailResending.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengirim ulang…'**
+  String get historyDetailResending;
+
+  /// No description provided for @historyDetailResendTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim ulang e-tiket?'**
+  String get historyDetailResendTitle;
+
+  /// No description provided for @historyDetailResendBody.
+  ///
+  /// In id, this message translates to:
+  /// **'E-tiket dan kuitansi akan dikirim ulang ke email kamu.'**
+  String get historyDetailResendBody;
+
+  /// No description provided for @historyDetailResendYes.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim ulang'**
+  String get historyDetailResendYes;
+
+  /// No description provided for @historyDetailResendNo.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get historyDetailResendNo;
+
+  /// No description provided for @historyDetailResendSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'E-tiket berhasil dikirim ulang ke email kamu.'**
+  String get historyDetailResendSuccess;
 }
 
 class _AppLocalizationsDelegate
