@@ -631,4 +631,100 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get ticketDetailQrPayloadLabel => 'QR payload';
+
+  @override
+  String get historyTitle => 'Riwayat pesanan';
+
+  @override
+  String get historyRetry => 'Coba lagi';
+
+  @override
+  String get historyRefresh => 'Segarkan riwayat';
+
+  @override
+  String get historyEmptyTitle => 'Belum ada pesanan';
+
+  @override
+  String get historyEmptyBody =>
+      'Pesanan kamu akan muncul di sini setelah checkout.';
+
+  @override
+  String get historyBrowseCatalog => 'Jelajahi katalog';
+
+  @override
+  String get historyStatusPaid => 'Lunas';
+
+  @override
+  String get historyStatusPending => 'Menunggu bayar';
+
+  @override
+  String get historyStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get historyStatusExpired => 'Kedaluwarsa';
+
+  @override
+  String get historyStatusRefunded => 'Dana kembali';
+
+  @override
+  String get historyStatusUnknown => 'Status tidak diketahui';
+
+  @override
+  String historyItemsSummary(int count) {
+    return '$count item';
+  }
+
+  @override
+  String get historyDetailTitle => 'Detail pesanan';
+
+  @override
+  String get historyDetailRetry => 'Coba lagi';
+
+  @override
+  String get historyDetailItems => 'Rincian tiket';
+
+  @override
+  String historyDetailDeadline(String deadline) {
+    return 'Batas pembayaran $deadline';
+  }
+
+  @override
+  String get historyDetailReceipt => 'Lihat kuitansi';
+
+  @override
+  String get historyDetailReceiptReload => 'Muat ulang kuitansi';
+
+  @override
+  String get historyDetailReceiptLoading => 'Memuat kuitansi…';
+
+  @override
+  String get historyDetailReceiptTitle => 'Kuitansi pembayaran';
+
+  @override
+  String historyDetailPaymentMethod(String method, String channel) {
+    return '$method • $channel';
+  }
+
+  @override
+  String get historyDetailResend => 'Kirim ulang e-tiket ke email';
+
+  @override
+  String get historyDetailResending => 'Mengirim ulang…';
+
+  @override
+  String get historyDetailResendTitle => 'Kirim ulang e-tiket?';
+
+  @override
+  String get historyDetailResendBody =>
+      'E-tiket dan kuitansi akan dikirim ulang ke email kamu.';
+
+  @override
+  String get historyDetailResendYes => 'Kirim ulang';
+
+  @override
+  String get historyDetailResendNo => 'Batal';
+
+  @override
+  String get historyDetailResendSuccess =>
+      'E-tiket berhasil dikirim ulang ke email kamu.';
 }

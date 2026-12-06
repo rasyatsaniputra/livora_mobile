@@ -277,5 +277,58 @@
   "ticketDetailTransferInvalid": "Holder name must be at least 2 characters.",
   "ticketDetailTransferSuccess": "Ticket holder updated.",
   "ticketDetailTransferDisabledHint": "Used or cancelled tickets cannot be transferred.",
-  "ticketDetailQrPayloadLabel": "QR payload"
+  "ticketDetailQrPayloadLabel": "QR payload",
+  "historyTitle": "Order history",
+  "historyRetry": "Try again",
+  "historyRefresh": "Refresh history",
+  "historyEmptyTitle": "No orders yet",
+  "historyEmptyBody": "Your orders will appear here after checkout.",
+  "historyBrowseCatalog": "Browse catalog",
+  "historyStatusPaid": "Paid",
+  "historyStatusPending": "Awaiting payment",
+  "historyStatusCancelled": "Cancelled",
+  "historyStatusExpired": "Expired",
+  "historyStatusRefunded": "Refunded",
+  "historyStatusUnknown": "Unknown status",
+  "historyItemsSummary": "{count} items",
+  "@historyItemsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyDetailTitle": "Order details",
+  "historyDetailRetry": "Try again",
+  "historyDetailItems": "Ticket details",
+  "historyDetailDeadline": "Payment due {deadline}",
+  "@historyDetailDeadline": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailReceipt": "View receipt",
+  "historyDetailReceiptReload": "Reload receipt",
+  "historyDetailReceiptLoading": "Loading receipt…",
+  "historyDetailReceiptTitle": "Payment receipt",
+  "historyDetailPaymentMethod": "{method} • {channel}",
+  "@historyDetailPaymentMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      },
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDetailResend": "Resend e-tickets to email",
+  "historyDetailResending": "Resending…",
+  "historyDetailResendTitle": "Resend e-tickets?",
+  "historyDetailResendBody": "E-tickets and receipt will be resent to your email.",
+  "historyDetailResendYes": "Resend",
+  "historyDetailResendNo": "Cancel",
+  "historyDetailResendSuccess": "E-tickets resent to your email."
 }

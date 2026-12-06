@@ -4,10 +4,10 @@
 
 **Blocked by:** 10 (Order aktif + bayar (mock) + batal).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Daftar riwayat order tampil lengkap dengan status masing-masing
-- [ ] Detail order lama + kuitansi dapat dibuka
-- [ ] Resend e-tiket ke email berfungsi dengan konfirmasi
-- [ ] Empty & error state jelas
-- [ ] Test riwayat, kuitansi & resend lewat seam HTTP
+- [x] Daftar riwayat order tampil lengkap dengan status masing-masing
+- [x] Detail order lama + kuitansi dapat dibuka
+- [x] Resend e-tiket ke email berfungsi dengan konfirmasi
+- [x] Empty & error state jelas
+- [x] Test riwayat, kuitansi & resend lewat seam HTTP

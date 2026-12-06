@@ -13,6 +13,8 @@ import '../../features/checkout/presentation/checkout_screen.dart';
 import '../../features/checkout/presentation/checkout_success_screen.dart';
 import '../../features/e_ticket/presentation/ticket_detail_screen.dart';
 import '../../features/e_ticket/presentation/ticket_list_screen.dart';
+import '../../features/history/presentation/history_detail_screen.dart';
+import '../../features/history/presentation/history_list_screen.dart';
 import '../../features/order_active/presentation/order_active_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../presentation/placeholder_screen.dart';
@@ -80,6 +82,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             TicketDetailScreen(ticketCode: state.pathParameters['code']!),
       ),
+      // Riwayat (tiket 13) — detail order lama + kuitansi + resend e-tiket
+      GoRoute(
+        path: AppRoutes.historyDetail,
+        builder: (context, state) =>
+            HistoryDetailScreen(orderCode: state.pathParameters['code']!),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _ShellScaffold(shell: shell),
         branches: [
@@ -110,10 +118,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.history,
-              builder: (context, state) {
-                final l10n = AppLocalizations.of(context)!;
-                return PlaceholderScreen(title: l10n.navHistory);
-              },
+              builder: (context, state) => const HistoryListScreen(),
             ),
           ]),
           StatefulShellBranch(routes: [

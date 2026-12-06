@@ -633,4 +633,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticketDetailQrPayloadLabel => 'QR payload';
+
+  @override
+  String get historyTitle => 'Order history';
+
+  @override
+  String get historyRetry => 'Try again';
+
+  @override
+  String get historyRefresh => 'Refresh history';
+
+  @override
+  String get historyEmptyTitle => 'No orders yet';
+
+  @override
+  String get historyEmptyBody => 'Your orders will appear here after checkout.';
+
+  @override
+  String get historyBrowseCatalog => 'Browse catalog';
+
+  @override
+  String get historyStatusPaid => 'Paid';
+
+  @override
+  String get historyStatusPending => 'Awaiting payment';
+
+  @override
+  String get historyStatusCancelled => 'Cancelled';
+
+  @override
+  String get historyStatusExpired => 'Expired';
+
+  @override
+  String get historyStatusRefunded => 'Refunded';
+
+  @override
+  String get historyStatusUnknown => 'Unknown status';
+
+  @override
+  String historyItemsSummary(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get historyDetailTitle => 'Order details';
+
+  @override
+  String get historyDetailRetry => 'Try again';
+
+  @override
+  String get historyDetailItems => 'Ticket details';
+
+  @override
+  String historyDetailDeadline(String deadline) {
+    return 'Payment due $deadline';
+  }
+
+  @override
+  String get historyDetailReceipt => 'View receipt';
+
+  @override
+  String get historyDetailReceiptReload => 'Reload receipt';
+
+  @override
+  String get historyDetailReceiptLoading => 'Loading receipt…';
+
+  @override
+  String get historyDetailReceiptTitle => 'Payment receipt';
+
+  @override
+  String historyDetailPaymentMethod(String method, String channel) {
+    return '$method • $channel';
+  }
+
+  @override
+  String get historyDetailResend => 'Resend e-tickets to email';
+
+  @override
+  String get historyDetailResending => 'Resending…';
+
+  @override
+  String get historyDetailResendTitle => 'Resend e-tickets?';
+
+  @override
+  String get historyDetailResendBody =>
+      'E-tickets and receipt will be resent to your email.';
+
+  @override
+  String get historyDetailResendYes => 'Resend';
+
+  @override
+  String get historyDetailResendNo => 'Cancel';
+
+  @override
+  String get historyDetailResendSuccess => 'E-tickets resent to your email.';
 }
