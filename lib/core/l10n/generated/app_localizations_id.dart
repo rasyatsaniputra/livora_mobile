@@ -626,5 +626,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get ticketDetailTransferSuccess => 'Pemegang tiket diperbarui.';
 
   @override
+  String get ticketDetailTransferDisabledHint =>
+      'Tiket yang sudah dipakai/dibatalkan tidak dapat dialihkan.';
+
+  @override
   String get ticketDetailQrPayloadLabel => 'QR payload';
 }

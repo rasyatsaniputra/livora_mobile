@@ -1256,6 +1256,12 @@ abstract class AppLocalizations {
   /// **'Pemegang tiket diperbarui.'**
   String get ticketDetailTransferSuccess;
 
+  /// No description provided for @ticketDetailTransferDisabledHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tiket yang sudah dipakai/dibatalkan tidak dapat dialihkan.'**
+  String get ticketDetailTransferDisabledHint;
+
   /// No description provided for @ticketDetailQrPayloadLabel.
   ///
   /// In id, this message translates to:

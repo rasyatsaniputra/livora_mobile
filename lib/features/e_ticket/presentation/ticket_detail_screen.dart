@@ -39,15 +39,20 @@ class _TicketDetailScreenState extends ConsumerState<TicketDetailScreen> {
 
   Future<void> _openTransferSheet(EticketDetail ticket) async {
     final l10n = AppLocalizations.of(context)!;
-    await showModalBottomSheet<void>(
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
+    final transferred = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (ctx) => _TransferSheetContent(
         initialName: ticket.resolvedOwnerName,
-        successMessage: l10n.ticketDetailTransferSuccess,
       ),
     );
+    if (transferred == true && mounted) {
+      scaffoldMessenger.showSnackBar(
+        SnackBar(content: Text(l10n.ticketDetailTransferSuccess)),
+      );
+    }
   }
 
   @override
@@ -79,11 +84,9 @@ class _TicketDetailScreenState extends ConsumerState<TicketDetailScreen> {
 class _TransferSheetContent extends ConsumerStatefulWidget {
   const _TransferSheetContent({
     required this.initialName,
-    required this.successMessage,
   });
 
   final String initialName;
-  final String successMessage;
 
   @override
   ConsumerState<_TransferSheetContent> createState() => _TransferSheetContentState();
@@ -177,11 +180,7 @@ class _TransferSheetContentState extends ConsumerState<_TransferSheetContent> {
                             .transferOwner(name);
                         if (!context.mounted) return;
                         if (ok) {
-                          Navigator.of(context).pop();
-                          // Show success snackbar via root scaffold after pop
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(widget.successMessage)),
-                          );
+                          Navigator.of(context).pop(true);
                         }
                       },
                 child: Text(
@@ -344,13 +343,25 @@ class _DetailBody extends StatelessWidget {
           width: double.infinity,
           child: OutlinedButton.icon(
             key: const Key('ticketDetailTransferButton'),
-            onPressed: transferring ? null : onTransfer,
+            onPressed: !ticket.isActive || transferring ? null : onTransfer,
             icon: const Icon(Icons.person_add_alt_1_outlined),
             label: Text(
               transferring ? l10n.ticketDetailTransferSubmitting : l10n.ticketDetailTransfer,
             ),
           ),
         ),
+        if (!ticket.isActive) ...[
+          const SizedBox(height: 8),
+          Text(
+            l10n.ticketsStatusUsed == ticket.status
+                ? l10n.ticketsStatusUsed
+                : l10n.ticketDetailTransferDisabledHint,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
         const SizedBox(height: 24),
       ],
     );

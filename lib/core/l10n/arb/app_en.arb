@@ -276,5 +276,6 @@
   "ticketDetailTransferSubmitting": "Saving…",
   "ticketDetailTransferInvalid": "Holder name must be at least 2 characters.",
   "ticketDetailTransferSuccess": "Ticket holder updated.",
+  "ticketDetailTransferDisabledHint": "Used or cancelled tickets cannot be transferred.",
   "ticketDetailQrPayloadLabel": "QR payload"
 }
