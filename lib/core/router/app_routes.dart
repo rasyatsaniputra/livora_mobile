@@ -20,8 +20,6 @@ abstract final class AppRoutes {
   /// Sengaja bukan `/checkout/sukses` agar tidak tertangkap `:id`.
   static const checkoutSuccess = '/checkout-sukses';
 
-  static String get checkoutSuccessPath => checkoutSuccess;
-
   /// Detail event (tiket 07) — anak dari tab katalog.
   static String eventDetailPath(String id) =>
       '/catalog/event/${Uri.encodeComponent(id)}';
