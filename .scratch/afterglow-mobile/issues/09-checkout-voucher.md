@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Pilih jumlah tiket per kategori dengan validasi kuota
-- [ ] Validasi voucher: diskon tampil bila valid; pesan alasan bila ditolak
-- [ ] Checkout sukses menghasilkan kode order & layar ringkasan
-- [ ] Unit test perhitungan potongan & total
-- [ ] Error state: kuota habis, voucher invalid, server gagal
+- [x] Pilih jumlah tiket per kategori dengan validasi kuota
+- [x] Validasi voucher: diskon tampil bila valid; pesan alasan bila ditolak
+- [x] Checkout sukses menghasilkan kode order & layar ringkasan
+- [x] Unit test perhitungan potongan & total
+- [x] Error state: kuota habis, voucher invalid, server gagal

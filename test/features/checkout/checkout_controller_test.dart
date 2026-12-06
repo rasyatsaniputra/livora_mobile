@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:livora_mobile/core/network/api_client.dart';
 import 'package:livora_mobile/core/network/api_exception.dart';
 import 'package:livora_mobile/core/network/providers.dart';
-import 'package:livora_mobile/features/checkout/data/checkout_models.dart';
 import 'package:livora_mobile/features/checkout/presentation/checkout_controller.dart';
 
 import '../../support/catalog_fixtures.dart';

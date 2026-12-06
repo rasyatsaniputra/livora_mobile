@@ -740,6 +740,162 @@ abstract class AppLocalizations {
   /// **'Pemesanan'**
   String get checkoutTitle;
 
+  /// No description provided for @checkoutRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get checkoutRetry;
+
+  /// No description provided for @checkoutEventLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Event'**
+  String get checkoutEventLabel;
+
+  /// No description provided for @checkoutQty.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah'**
+  String get checkoutQty;
+
+  /// No description provided for @checkoutMaxPerOrder.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {count} tiket per pesanan'**
+  String checkoutMaxPerOrder(int count);
+
+  /// No description provided for @checkoutVoucherLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode voucher'**
+  String get checkoutVoucherLabel;
+
+  /// No description provided for @checkoutVoucherHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Mis. SOUNDTIXUKK'**
+  String get checkoutVoucherHint;
+
+  /// No description provided for @checkoutVoucherApply.
+  ///
+  /// In id, this message translates to:
+  /// **'Terapkan'**
+  String get checkoutVoucherApply;
+
+  /// No description provided for @checkoutVoucherApplying.
+  ///
+  /// In id, this message translates to:
+  /// **'Memeriksa…'**
+  String get checkoutVoucherApplying;
+
+  /// No description provided for @checkoutVoucherApplied.
+  ///
+  /// In id, this message translates to:
+  /// **'Voucher {code} diterapkan'**
+  String checkoutVoucherApplied(String code);
+
+  /// No description provided for @checkoutVoucherRemove.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus voucher'**
+  String get checkoutVoucherRemove;
+
+  /// No description provided for @checkoutSummary.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan pesanan'**
+  String get checkoutSummary;
+
+  /// No description provided for @checkoutSubtotal.
+  ///
+  /// In id, this message translates to:
+  /// **'Subtotal'**
+  String get checkoutSubtotal;
+
+  /// No description provided for @checkoutDiscount.
+  ///
+  /// In id, this message translates to:
+  /// **'Potongan voucher'**
+  String get checkoutDiscount;
+
+  /// No description provided for @checkoutPlatformFee.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya layanan (5%)'**
+  String get checkoutPlatformFee;
+
+  /// No description provided for @checkoutTotal.
+  ///
+  /// In id, this message translates to:
+  /// **'Total bayar'**
+  String get checkoutTotal;
+
+  /// No description provided for @checkoutPlaceOrder.
+  ///
+  /// In id, this message translates to:
+  /// **'Checkout'**
+  String get checkoutPlaceOrder;
+
+  /// No description provided for @checkoutPlacing.
+  ///
+  /// In id, this message translates to:
+  /// **'Memproses checkout…'**
+  String get checkoutPlacing;
+
+  /// No description provided for @checkoutSelectFirst.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih tiket terlebih dulu.'**
+  String get checkoutSelectFirst;
+
+  /// No description provided for @checkoutSuccessTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesanan dibuat'**
+  String get checkoutSuccessTitle;
+
+  /// No description provided for @checkoutSuccessBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesanan kamu tercatat resmi. Selesaikan pembayaran sebelum {deadline}.'**
+  String checkoutSuccessBody(String deadline);
+
+  /// No description provided for @checkoutSuccessNoDeadline.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesanan kamu tercatat resmi.'**
+  String get checkoutSuccessNoDeadline;
+
+  /// No description provided for @checkoutSuccessOrderCode.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode order'**
+  String get checkoutSuccessOrderCode;
+
+  /// No description provided for @checkoutStatusPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu pembayaran'**
+  String get checkoutStatusPending;
+
+  /// No description provided for @checkoutSuccessItems.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian tiket'**
+  String get checkoutSuccessItems;
+
+  /// No description provided for @checkoutItemQty.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} tiket'**
+  String checkoutItemQty(int count);
+
+  /// No description provided for @checkoutSuccessBack.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali ke katalog'**
+  String get checkoutSuccessBack;
+
   /// No description provided for @bookmarksTitle.
   ///
   /// In id, this message translates to:

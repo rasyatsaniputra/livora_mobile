@@ -70,17 +70,19 @@ final class CheckoutReady extends CheckoutState {
 
   /// Subtotal dari pilihan tiket saat ini (harga × jumlah, dijumlahkan).
   int get subtotal {
-    var total = 0;
+    final byId = {
+      for (final category in detail.categories) if (category.id != null)
+        category.id!: category,
+    };
+    final selections = <OrderQuantity>[];
     for (final entry in quantities.entries) {
       if (entry.value <= 0) continue;
-      for (final category in detail.categories) {
-        if (category.id == entry.key) {
-          total += category.price.toInt() * entry.value;
-          break;
-        }
+      final category = byId[entry.key];
+      if (category != null) {
+        selections.add((price: category.price.toInt(), qty: entry.value));
       }
     }
-    return total;
+    return orderSubtotal(selections);
   }
 
   /// Ringkasan harga pesanan saat ini — subtotal dikurangi potongan voucher

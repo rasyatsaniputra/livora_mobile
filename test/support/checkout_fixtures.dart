@@ -1,6 +1,7 @@
 /// Contoh respons Soundtix untuk checkout + voucher (tiket 09). Bentuknya
 /// mengikuti backend (`Backend-Ukk12/src/services/eventServices.ts` dan
 /// `orderServices.ts`) lewat envelope `{success, message, data}`.
+library;
 
 /// Respons `POST /vouchers/validate` — pratinjau potongan diskon voucher
 /// sebelum checkout (validateVoucherService).

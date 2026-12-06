@@ -16,6 +16,12 @@ abstract final class AppRoutes {
   /// Pemesanan (tiket 09) — tujuan tombol "lanjut" di detail event.
   static const checkout = '/checkout/:id';
 
+  /// Ringkasan pesanan sukses (tiket 09) — di luar shell bottom-nav.
+  /// Sengaja bukan `/checkout/sukses` agar tidak tertangkap `:id`.
+  static const checkoutSuccess = '/checkout-sukses';
+
+  static String get checkoutSuccessPath => checkoutSuccess;
+
   /// Detail event (tiket 07) — anak dari tab katalog.
   static String eventDetailPath(String id) =>
       '/catalog/event/${Uri.encodeComponent(id)}';
