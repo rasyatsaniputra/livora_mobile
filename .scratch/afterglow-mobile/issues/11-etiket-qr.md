@@ -4,10 +4,10 @@
 
 **Blocked by:** 10 (Order aktif + bayar (mock) + batal).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Daftar tiket milik customer tampil dari API
-- [ ] Detail tiket menampilkan info lengkap + QR code
-- [ ] QR dapat ditampilkan full-screen / diperbesar agar mudah dipindai
-- [ ] Tiket yang belum dibayar tidak muncul sebagai e-tiket valid
-- [ ] Test daftar & detail tiket lewat seam HTTP
+- [x] Daftar tiket milik customer tampil dari API
+- [x] Detail tiket menampilkan info lengkap + QR code
+- [x] QR dapat ditampilkan full-screen / diperbesar agar mudah dipindai
+- [x] Tiket yang belum dibayar tidak muncul sebagai e-tiket valid
+- [x] Test daftar & detail tiket lewat seam HTTP

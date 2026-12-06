@@ -29,6 +29,11 @@ abstract final class AppRoutes {
 
   static const orderActive = '/order-aktif';
 
+  static const ticketDetail = '/tickets/detail';
+
   static String checkoutPath(String id) =>
       '/checkout/${Uri.encodeComponent(id)}';
+
+  static String ticketDetailPath(String code) =>
+      '/tickets/detail/${Uri.encodeComponent(code)}';
 }
