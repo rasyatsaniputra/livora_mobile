@@ -540,4 +540,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderActiveReceiptTitle => 'Payment receipt';
+
+  @override
+  String get ticketsTitle => 'My tickets';
+
+  @override
+  String get ticketsRetry => 'Try again';
+
+  @override
+  String get ticketsEmptyTitle => 'No tickets yet';
+
+  @override
+  String get ticketsEmptyBody =>
+      'Your tickets will appear here after successful payment.';
+
+  @override
+  String get ticketsExplore => 'Browse catalog';
+
+  @override
+  String get ticketsStatusActive => 'Active';
+
+  @override
+  String get ticketsStatusUsed => 'Used';
+
+  @override
+  String get ticketsStatusCancelled => 'Cancelled';
+
+  @override
+  String get ticketsStatusRefunded => 'Refunded';
+
+  @override
+  String get ticketDetailTitle => 'Ticket details';
+
+  @override
+  String get ticketDetailRetry => 'Try again';
+
+  @override
+  String get ticketDetailEvent => 'Event';
+
+  @override
+  String get ticketDetailCategory => 'Category';
+
+  @override
+  String get ticketDetailOwner => 'Holder';
+
+  @override
+  String get ticketDetailCode => 'Ticket code';
+
+  @override
+  String get ticketDetailStatus => 'Status';
+
+  @override
+  String get ticketDetailUsedAt => 'Used at';
+
+  @override
+  String get ticketDetailQrHint => 'Show this QR at the concert gate.';
+
+  @override
+  String get ticketDetailExpandQr => 'Enlarge QR';
+
+  @override
+  String get ticketDetailQrFullscreenTitle => 'Ticket QR';
+
+  @override
+  String get ticketDetailTransfer => 'Change holder';
+
+  @override
+  String get ticketDetailTransferTitle => 'Change ticket holder name';
+
+  @override
+  String get ticketDetailTransferLabel => 'New holder name';
+
+  @override
+  String get ticketDetailTransferHint => 'E.g. Ahmad Dahlan';
+
+  @override
+  String get ticketDetailTransferSubmit => 'Save';
+
+  @override
+  String get ticketDetailTransferSubmitting => 'Saving…';
+
+  @override
+  String get ticketDetailTransferInvalid =>
+      'Holder name must be at least 2 characters.';
+
+  @override
+  String get ticketDetailTransferSuccess => 'Ticket holder updated.';
+
+  @override
+  String get ticketDetailQrPayloadLabel => 'QR payload';
 }

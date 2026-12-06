@@ -1087,6 +1087,180 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Kuitansi pembayaran'**
   String get orderActiveReceiptTitle;
+
+  /// No description provided for @ticketsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tiket saya'**
+  String get ticketsTitle;
+
+  /// No description provided for @ticketsRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get ticketsRetry;
+
+  /// No description provided for @ticketsEmptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada tiket'**
+  String get ticketsEmptyTitle;
+
+  /// No description provided for @ticketsEmptyBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Tiket kamu akan muncul di sini setelah pembayaran berhasil.'**
+  String get ticketsEmptyBody;
+
+  /// No description provided for @ticketsExplore.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelajahi katalog'**
+  String get ticketsExplore;
+
+  /// No description provided for @ticketsStatusActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get ticketsStatusActive;
+
+  /// No description provided for @ticketsStatusUsed.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dipakai'**
+  String get ticketsStatusUsed;
+
+  /// No description provided for @ticketsStatusCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get ticketsStatusCancelled;
+
+  /// No description provided for @ticketsStatusRefunded.
+  ///
+  /// In id, this message translates to:
+  /// **'Dana kembali'**
+  String get ticketsStatusRefunded;
+
+  /// No description provided for @ticketDetailTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Detail tiket'**
+  String get ticketDetailTitle;
+
+  /// No description provided for @ticketDetailRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get ticketDetailRetry;
+
+  /// No description provided for @ticketDetailEvent.
+  ///
+  /// In id, this message translates to:
+  /// **'Event'**
+  String get ticketDetailEvent;
+
+  /// No description provided for @ticketDetailCategory.
+  ///
+  /// In id, this message translates to:
+  /// **'Kategori'**
+  String get ticketDetailCategory;
+
+  /// No description provided for @ticketDetailOwner.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemegang'**
+  String get ticketDetailOwner;
+
+  /// No description provided for @ticketDetailCode.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode tiket'**
+  String get ticketDetailCode;
+
+  /// No description provided for @ticketDetailStatus.
+  ///
+  /// In id, this message translates to:
+  /// **'Status'**
+  String get ticketDetailStatus;
+
+  /// No description provided for @ticketDetailUsedAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Dipakai pada'**
+  String get ticketDetailUsedAt;
+
+  /// No description provided for @ticketDetailQrHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tunjukkan QR ini di gerbang konser.'**
+  String get ticketDetailQrHint;
+
+  /// No description provided for @ticketDetailExpandQr.
+  ///
+  /// In id, this message translates to:
+  /// **'Perbesar QR'**
+  String get ticketDetailExpandQr;
+
+  /// No description provided for @ticketDetailQrFullscreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'QR tiket'**
+  String get ticketDetailQrFullscreenTitle;
+
+  /// No description provided for @ticketDetailTransfer.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah pemegang'**
+  String get ticketDetailTransfer;
+
+  /// No description provided for @ticketDetailTransferTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah nama pemegang tiket'**
+  String get ticketDetailTransferTitle;
+
+  /// No description provided for @ticketDetailTransferLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pemegang baru'**
+  String get ticketDetailTransferLabel;
+
+  /// No description provided for @ticketDetailTransferHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Mis. Ahmad Dahlan'**
+  String get ticketDetailTransferHint;
+
+  /// No description provided for @ticketDetailTransferSubmit.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan'**
+  String get ticketDetailTransferSubmit;
+
+  /// No description provided for @ticketDetailTransferSubmitting.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyimpan…'**
+  String get ticketDetailTransferSubmitting;
+
+  /// No description provided for @ticketDetailTransferInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pemegang minimal 2 karakter.'**
+  String get ticketDetailTransferInvalid;
+
+  /// No description provided for @ticketDetailTransferSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemegang tiket diperbarui.'**
+  String get ticketDetailTransferSuccess;
+
+  /// No description provided for @ticketDetailQrPayloadLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'QR payload'**
+  String get ticketDetailQrPayloadLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,148 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/eticket_fixtures.dart';
+import '../../support/fake_http_adapter.dart';
+import '../../support/test_app.dart';
+
+/// Alur layar e-tiket (tiket 11 + 12) lewat seam HTTP:
+/// daftar tiket, detail + QR, fullscreen QR, transfer owner (sukses & gagal).
+void main() {
+  testWidgets('daftar tiket: tampil event, kode, dan status aktif', (tester) async {
+    final adapter = FakeHttpAdapter(200, ticketListResponse());
+
+    await pumpAfterglowApp(tester, adapter: adapter, location: '/tickets');
+
+    expect(find.text('Tiket saya'), findsOneWidget);
+    expect(find.byKey(const Key('ticketCode_TKT-0123456789ABCDEF01234567')), findsOneWidget);
+    expect(find.text('Soundtix Fest 2026: The Grand Stage'), findsWidgets);
+    expect(find.text('Aktif'), findsWidgets);
+  });
+
+  testWidgets('daftar tiket kosong: pesan + CTA katalog', (tester) async {
+    final adapter = FakeHttpAdapter(200, ticketListEmptyResponse());
+
+    await pumpAfterglowApp(tester, adapter: adapter, location: '/tickets');
+
+    expect(find.text('Belum ada tiket'), findsOneWidget);
+    expect(find.byKey(const Key('ticketsExploreButton')), findsOneWidget);
+  });
+
+  testWidgets('detail tiket: info lengkap + QR tampil', (tester) async {
+    final adapter = FakeHttpAdapter(200, ticketDetailResponse());
+
+    await pumpAfterglowApp(
+      tester,
+      adapter: adapter,
+      location: '/tickets/detail/TKT-0123456789ABCDEF01234567',
+    );
+
+    expect(find.text('Detail tiket'), findsOneWidget);
+    expect(find.byKey(const Key('ticketDetailQr')), findsOneWidget);
+    expect(find.byKey(const Key('ticketDetailCode')), findsOneWidget);
+    expect(find.text('TKT-0123456789ABCDEF01234567'), findsWidgets);
+    expect(find.text('VIP Front Row'), findsOneWidget);
+    // Scroll to reveal owner and payload that are lower in ListView
+    await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('ticketDetailOwner')), findsOneWidget);
+    expect(find.text('Budi Santoso'), findsWidgets);
+    // QR payload visible (for debugging)
+    expect(find.byKey(const Key('ticketDetailQrPayload')), findsOneWidget);
+    expect(find.textContaining('1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d'), findsWidgets);
+  });
+
+  testWidgets('detail tiket: QR dapat diperbesar fullscreen', (tester) async {
+    final adapter = FakeHttpAdapter(200, ticketDetailResponse());
+
+    await pumpAfterglowApp(
+      tester,
+      adapter: adapter,
+      location: '/tickets/detail/TKT-0123456789ABCDEF01234567',
+    );
+
+    await tester.tap(find.byKey(const Key('ticketDetailExpandQrButton')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('ticketDetailQrFullscreen')), findsOneWidget);
+    expect(find.text('QR tiket'), findsOneWidget);
+  });
+
+  testWidgets('transfer tiket: form → sukses memperbarui pemegang', (tester) async {
+    final adapter = FakeHttpAdapter.queue([
+      FakeResponse(200, ticketDetailResponse()),
+      FakeResponse(200, ticketTransferResponse(newOwner: 'Ahmad Dahlan')),
+    ]);
+
+    await pumpAfterglowApp(
+      tester,
+      adapter: adapter,
+      location: '/tickets/detail/TKT-0123456789ABCDEF01234567',
+    );
+
+    await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ticketDetailTransferButton')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ubah nama pemegang tiket'), findsOneWidget);
+    expect(find.byKey(const Key('ticketTransferNameField')), findsOneWidget);
+
+    // Clear existing and type new name
+    await tester.enterText(find.byKey(const Key('ticketTransferNameField')), 'Ahmad Dahlan');
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('ticketTransferSubmitButton')));
+    await tester.pumpAndSettle();
+
+    // After success, new owner visible and snackbar
+    expect(find.text('Ahmad Dahlan'), findsWidgets);
+    expect(find.text('Pemegang tiket diperbarui.'), findsOneWidget);
+  });
+
+  testWidgets('transfer tiket: error target tidak valid → pesan jelas', (tester) async {
+    final adapter = FakeHttpAdapter.queue([
+      FakeResponse(200, ticketDetailResponse()),
+      FakeResponse(
+        400,
+        ticketErrorResponse('Nama pemegang tidak valid', code: 'INVALID_OWNER'),
+      ),
+    ]);
+
+    await pumpAfterglowApp(
+      tester,
+      adapter: adapter,
+      location: '/tickets/detail/TKT-0123456789ABCDEF01234567',
+    );
+
+    await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ticketDetailTransferButton')));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const Key('ticketTransferNameField')), 'Ahmad Dahlan');
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('ticketTransferSubmitButton')));
+    await tester.pumpAndSettle();
+
+    // Error message from server visible
+    expect(find.text('Nama pemegang tidak valid'), findsOneWidget);
+  });
+
+  testWidgets('daftar tiket: tap kartu → navigasi ke detail', (tester) async {
+    final adapter = FakeHttpAdapter.queue([
+      FakeResponse(200, ticketListResponse()),
+      FakeResponse(200, ticketDetailResponse()),
+    ]);
+
+    await pumpAfterglowApp(tester, adapter: adapter, location: '/tickets');
+
+    // Tap first ticket card (find card text)
+    await tester.tap(find.text('Soundtix Fest 2026: The Grand Stage').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Detail tiket'), findsOneWidget);
+    expect(find.byKey(const Key('ticketDetailQr')), findsOneWidget);
+  });
+}

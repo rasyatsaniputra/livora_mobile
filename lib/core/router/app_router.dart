@@ -11,6 +11,8 @@ import '../../features/catalog/presentation/catalog_screen.dart';
 import '../../features/catalog/presentation/event_detail_screen.dart';
 import '../../features/checkout/presentation/checkout_screen.dart';
 import '../../features/checkout/presentation/checkout_success_screen.dart';
+import '../../features/e_ticket/presentation/ticket_detail_screen.dart';
+import '../../features/e_ticket/presentation/ticket_list_screen.dart';
 import '../../features/order_active/presentation/order_active_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../presentation/placeholder_screen.dart';
@@ -73,6 +75,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.orderActive,
         builder: (context, state) => const OrderActiveScreen(),
       ),
+      GoRoute(
+        path: '/tickets/detail/:code',
+        builder: (context, state) =>
+            TicketDetailScreen(ticketCode: state.pathParameters['code']!),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _ShellScaffold(shell: shell),
         branches: [
@@ -97,10 +104,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.tickets,
-              builder: (context, state) {
-                final l10n = AppLocalizations.of(context)!;
-                return PlaceholderScreen(title: l10n.navTickets);
-              },
+              builder: (context, state) => const TicketListScreen(),
             ),
           ]),
           StatefulShellBranch(routes: [

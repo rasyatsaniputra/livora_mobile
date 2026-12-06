@@ -539,4 +539,92 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get orderActiveReceiptTitle => 'Kuitansi pembayaran';
+
+  @override
+  String get ticketsTitle => 'Tiket saya';
+
+  @override
+  String get ticketsRetry => 'Coba lagi';
+
+  @override
+  String get ticketsEmptyTitle => 'Belum ada tiket';
+
+  @override
+  String get ticketsEmptyBody =>
+      'Tiket kamu akan muncul di sini setelah pembayaran berhasil.';
+
+  @override
+  String get ticketsExplore => 'Jelajahi katalog';
+
+  @override
+  String get ticketsStatusActive => 'Aktif';
+
+  @override
+  String get ticketsStatusUsed => 'Sudah dipakai';
+
+  @override
+  String get ticketsStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get ticketsStatusRefunded => 'Dana kembali';
+
+  @override
+  String get ticketDetailTitle => 'Detail tiket';
+
+  @override
+  String get ticketDetailRetry => 'Coba lagi';
+
+  @override
+  String get ticketDetailEvent => 'Event';
+
+  @override
+  String get ticketDetailCategory => 'Kategori';
+
+  @override
+  String get ticketDetailOwner => 'Pemegang';
+
+  @override
+  String get ticketDetailCode => 'Kode tiket';
+
+  @override
+  String get ticketDetailStatus => 'Status';
+
+  @override
+  String get ticketDetailUsedAt => 'Dipakai pada';
+
+  @override
+  String get ticketDetailQrHint => 'Tunjukkan QR ini di gerbang konser.';
+
+  @override
+  String get ticketDetailExpandQr => 'Perbesar QR';
+
+  @override
+  String get ticketDetailQrFullscreenTitle => 'QR tiket';
+
+  @override
+  String get ticketDetailTransfer => 'Ubah pemegang';
+
+  @override
+  String get ticketDetailTransferTitle => 'Ubah nama pemegang tiket';
+
+  @override
+  String get ticketDetailTransferLabel => 'Nama pemegang baru';
+
+  @override
+  String get ticketDetailTransferHint => 'Mis. Ahmad Dahlan';
+
+  @override
+  String get ticketDetailTransferSubmit => 'Simpan';
+
+  @override
+  String get ticketDetailTransferSubmitting => 'Menyimpan…';
+
+  @override
+  String get ticketDetailTransferInvalid => 'Nama pemegang minimal 2 karakter.';
+
+  @override
+  String get ticketDetailTransferSuccess => 'Pemegang tiket diperbarui.';
+
+  @override
+  String get ticketDetailQrPayloadLabel => 'QR payload';
 }

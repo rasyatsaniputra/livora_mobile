@@ -1,0 +1,500 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+
+import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/network/api_exception.dart';
+import '../../../core/presentation/error_message.dart';
+import '../data/e_ticket_models.dart';
+import 'e_ticket_controller.dart';
+
+/// Detail e-tiket + QR code (tiket 11) dengan aksi transfer (tiket 12).
+class TicketDetailScreen extends ConsumerStatefulWidget {
+  const TicketDetailScreen({required this.ticketCode, super.key});
+
+  final String ticketCode;
+
+  @override
+  ConsumerState<TicketDetailScreen> createState() => _TicketDetailScreenState();
+}
+
+class _TicketDetailScreenState extends ConsumerState<TicketDetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(eticketDetailControllerProvider.notifier).load(widget.ticketCode);
+    });
+  }
+
+  Future<void> _openFullscreenQr(EticketDetail ticket) async {
+    await showDialog<void>(
+      context: context,
+      useSafeArea: false,
+      builder: (ctx) => _QrFullscreenDialog(ticket: ticket),
+    );
+  }
+
+  Future<void> _openTransferSheet(EticketDetail ticket) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => _TransferSheetContent(
+        initialName: ticket.resolvedOwnerName,
+        successMessage: l10n.ticketDetailTransferSuccess,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(eticketDetailControllerProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.ticketDetailTitle)),
+      body: switch (state) {
+        EticketDetailLoading() => const Center(child: CircularProgressIndicator()),
+        EticketDetailFailed(:final kind, :final serverMessage) => _ErrorView(
+          kind: kind,
+          serverMessage: serverMessage,
+          onRetry: () => ref.read(eticketDetailControllerProvider.notifier).retry(),
+        ),
+        EticketDetailReady(:final ticket) => _DetailBody(
+          ticket: ticket,
+          onExpandQr: () => _openFullscreenQr(ticket),
+          onTransfer: () => _openTransferSheet(ticket),
+          transferring: state.transferring,
+          transferError: state.transferError,
+        ),
+      },
+    );
+  }
+}
+
+class _TransferSheetContent extends ConsumerStatefulWidget {
+  const _TransferSheetContent({
+    required this.initialName,
+    required this.successMessage,
+  });
+
+  final String initialName;
+  final String successMessage;
+
+  @override
+  ConsumerState<_TransferSheetContent> createState() => _TransferSheetContentState();
+}
+
+class _TransferSheetContentState extends ConsumerState<_TransferSheetContent> {
+  late final TextEditingController _controller;
+  var _submitted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialName);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(eticketDetailControllerProvider);
+    final ready = state is EticketDetailReady ? state : null;
+    final transferring = ready?.transferring ?? false;
+    final error = ready?.transferError;
+    final localL10n = AppLocalizations.of(context)!;
+
+    return Padding(
+      padding: EdgeInsets.only(
+        left: 16,
+        right: 16,
+        top: 8,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              localL10n.ticketDetailTransferTitle,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              key: const Key('ticketTransferNameField'),
+              controller: _controller,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(
+                labelText: localL10n.ticketDetailTransferLabel,
+                hintText: localL10n.ticketDetailTransferHint,
+                border: const OutlineInputBorder(),
+              ),
+              onChanged: (_) {
+                if (_submitted) setState(() {});
+              },
+            ),
+            Builder(
+              builder: (_) {
+                final text = _controller.text.trim();
+                if (!_submitted || text.length >= 2) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: ErrorMessage(localL10n.ticketDetailTransferInvalid),
+                );
+              },
+            ),
+            if (error != null) ...[
+              const SizedBox(height: 8),
+              ErrorMessage(_transferErrorText(error, localL10n)),
+            ],
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                key: const Key('ticketTransferSubmitButton'),
+                onPressed: transferring
+                    ? null
+                    : () async {
+                        final name = _controller.text.trim();
+                        setState(() => _submitted = true);
+                        if (name.length < 2) return;
+                        final ok = await ref
+                            .read(eticketDetailControllerProvider.notifier)
+                            .transferOwner(name);
+                        if (!context.mounted) return;
+                        if (ok) {
+                          Navigator.of(context).pop();
+                          // Show success snackbar via root scaffold after pop
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(widget.successMessage)),
+                          );
+                        }
+                      },
+                child: Text(
+                  transferring
+                      ? localL10n.ticketDetailTransferSubmitting
+                      : localL10n.ticketDetailTransferSubmit,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DetailBody extends StatelessWidget {
+  const _DetailBody({
+    required this.ticket,
+    required this.onExpandQr,
+    required this.onTransfer,
+    required this.transferring,
+    this.transferError,
+  });
+
+  final EticketDetail ticket;
+  final VoidCallback onExpandQr;
+  final VoidCallback onTransfer;
+  final bool transferring;
+  final EticketRejection? transferError;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final code = ticket.resolvedTicketCode;
+    final payload = ticket.qrPayload;
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Container(
+          key: const Key('ticketDetailQrCard'),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: theme.colorScheme.outlineVariant),
+          ),
+          child: Column(
+            children: [
+              if (payload.isNotEmpty)
+                QrImageView(
+                  key: const Key('ticketDetailQr'),
+                  data: payload,
+                  version: QrVersions.auto,
+                  size: 200,
+                  backgroundColor: Colors.white,
+                )
+              else
+                const SizedBox(
+                  width: 200,
+                  height: 200,
+                  child: Center(child: Icon(Icons.qr_code_2, size: 64)),
+                ),
+              const SizedBox(height: 12),
+              Text(
+                l10n.ticketDetailQrHint,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('ticketDetailExpandQrButton'),
+                onPressed: onExpandQr,
+                icon: const Icon(Icons.fullscreen),
+                label: Text(l10n.ticketDetailExpandQr),
+              ),
+              const SizedBox(height: 8),
+              SelectableText(
+                '${l10n.ticketDetailQrPayloadLabel}: $payload',
+                key: const Key('ticketDetailQrPayload'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontSize: 10,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        if (transferError != null) ...[
+          ErrorMessage(_transferErrorText(transferError!, l10n)),
+          const SizedBox(height: 12),
+        ],
+        _InfoCard(
+          icon: Icons.confirmation_number_outlined,
+          label: l10n.ticketDetailCode,
+          value: code,
+          valueKey: const Key('ticketDetailCode'),
+        ),
+        const SizedBox(height: 8),
+        _InfoCard(
+          icon: Icons.event_outlined,
+          label: l10n.ticketDetailEvent,
+          value: ticket.resolvedEventName.isEmpty ? '-' : ticket.resolvedEventName,
+        ),
+        const SizedBox(height: 8),
+        _InfoCard(
+          icon: Icons.local_activity_outlined,
+          label: l10n.ticketDetailCategory,
+          value: ticket.resolvedCategoryName.isEmpty ? '-' : ticket.resolvedCategoryName,
+        ),
+        const SizedBox(height: 8),
+        _InfoCard(
+          icon: Icons.person_outline,
+          label: l10n.ticketDetailOwner,
+          value: ticket.resolvedOwnerName.isEmpty ? '-' : ticket.resolvedOwnerName,
+          valueKey: const Key('ticketDetailOwner'),
+        ),
+        const SizedBox(height: 8),
+        _InfoCard(
+          icon: Icons.info_outline,
+          label: l10n.ticketDetailStatus,
+          value: _statusLabel(ticket.status, l10n),
+        ),
+        if (ticket.venue != null && ticket.venue!.trim().isNotEmpty ||
+            ticket.venueAlt != null && ticket.venueAlt!.trim().isNotEmpty) ...[
+          const SizedBox(height: 8),
+          _InfoCard(
+            icon: Icons.place_outlined,
+            label: 'Venue',
+            value: ticket.resolvedVenue,
+          ),
+        ],
+        if (ticket.resolvedEventStart != null) ...[
+          const SizedBox(height: 8),
+          _InfoCard(
+            icon: Icons.calendar_today_outlined,
+            label: 'Tanggal',
+            value: DateFormat.yMMMMd(l10n.localeName)
+                .add_Hm()
+                .format(ticket.resolvedEventStart!.toLocal()),
+          ),
+        ],
+        if (ticket.usedAt != null) ...[
+          const SizedBox(height: 8),
+          _InfoCard(
+            icon: Icons.check_circle_outline,
+            label: l10n.ticketDetailUsedAt,
+            value: DateFormat.yMMMMd(l10n.localeName)
+                .add_Hm()
+                .format(ticket.usedAt!.toLocal()),
+          ),
+        ],
+        const SizedBox(height: 24),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            key: const Key('ticketDetailTransferButton'),
+            onPressed: transferring ? null : onTransfer,
+            icon: const Icon(Icons.person_add_alt_1_outlined),
+            label: Text(
+              transferring ? l10n.ticketDetailTransferSubmitting : l10n.ticketDetailTransfer,
+            ),
+          ),
+        ),
+        const SizedBox(height: 24),
+      ],
+    );
+  }
+}
+
+class _InfoCard extends StatelessWidget {
+  const _InfoCard({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.valueKey,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final Key? valueKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 18, color: theme.colorScheme.onSurfaceVariant),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  value,
+                  key: valueKey,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QrFullscreenDialog extends StatelessWidget {
+  const _QrFullscreenDialog({required this.ticket});
+
+  final EticketDetail ticket;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final payload = ticket.qrPayload;
+
+    return Dialog.fullscreen(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.ticketDetailQrFullscreenTitle),
+          leading: IconButton(
+            icon: const Icon(Icons.close),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ),
+        body: Center(
+          child: Container(
+            padding: const EdgeInsets.all(24),
+            color: Colors.white,
+            child: QrImageView(
+              key: const Key('ticketDetailQrFullscreen'),
+              data: payload.isEmpty ? ticket.resolvedTicketCode : payload,
+              version: QrVersions.auto,
+              size: 320,
+              backgroundColor: Colors.white,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ErrorView extends StatelessWidget {
+  const _ErrorView({required this.kind, this.serverMessage, required this.onRetry});
+
+  final ApiExceptionKind kind;
+  final String? serverMessage;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.cloud_off_outlined, size: 48, color: theme.colorScheme.error),
+            const SizedBox(height: 12),
+            ErrorMessage(serverMessage ?? apiErrorText(kind, l10n)),
+            const SizedBox(height: 16),
+            FilledButton(
+              key: const Key('ticketDetailRetryButton'),
+              onPressed: onRetry,
+              child: Text(l10n.ticketDetailRetry),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+String _statusLabel(String raw, AppLocalizations l10n) {
+  switch (raw.toLowerCase()) {
+    case 'active':
+      return l10n.ticketsStatusActive;
+    case 'used':
+      return l10n.ticketsStatusUsed;
+    case 'cancelled':
+      return l10n.ticketsStatusCancelled;
+    case 'refunded':
+      return l10n.ticketsStatusRefunded;
+    default:
+      return raw.isEmpty ? '-' : raw;
+  }
+}
+
+String _transferErrorText(EticketRejection r, AppLocalizations l10n) =>
+    r.serverMessage ?? apiErrorText(r.kind, l10n);
