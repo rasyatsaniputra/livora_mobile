@@ -467,4 +467,76 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get eventDetailBookmarkRemove => 'Hapus dari bookmark';
+
+  @override
+  String get orderActiveTitle => 'Pesanan aktif';
+
+  @override
+  String get orderActiveRefresh => 'Segarkan status';
+
+  @override
+  String get orderActiveRetry => 'Coba lagi';
+
+  @override
+  String get orderActiveEmpty =>
+      'Belum ada pesanan aktif. Checkout dari katalog untuk membuat pesanan.';
+
+  @override
+  String get orderActiveCancelled =>
+      'Pesanan dibatalkan. Kuota telah dikembalikan.';
+
+  @override
+  String get orderActiveBrowseCatalog => 'Jelajahi katalog';
+
+  @override
+  String get orderActiveStatusPending => 'Menunggu pembayaran';
+
+  @override
+  String get orderActiveStatusPaid => 'Lunas — tiket telah terbit';
+
+  @override
+  String orderActiveDeadline(String deadline) {
+    return 'Batas pembayaran $deadline';
+  }
+
+  @override
+  String get orderActiveItems => 'Rincian tiket';
+
+  @override
+  String get orderActivePay => 'Bayar (mock)';
+
+  @override
+  String get orderActivePaying => 'Memproses pembayaran…';
+
+  @override
+  String get orderActiveCancel => 'Batalkan pesanan';
+
+  @override
+  String get orderActiveCancelling => 'Membatalkan…';
+
+  @override
+  String get orderActiveCancelTitle => 'Batalkan pesanan?';
+
+  @override
+  String get orderActiveCancelBody =>
+      'Kuota tiket dan voucher akan dikembalikan. Pesanan tidak dapat dipulihkan.';
+
+  @override
+  String get orderActiveCancelYes => 'Batalkan';
+
+  @override
+  String get orderActiveCancelNo => 'Kembali';
+
+  @override
+  String get orderActivePaidHint =>
+      'Pesanan lunas. Tiket telah diterbitkan dan kuitansi tersedia.';
+
+  @override
+  String get orderActiveReceipt => 'Lihat kuitansi';
+
+  @override
+  String get orderActiveReceiptLoading => 'Memuat kuitansi…';
+
+  @override
+  String get orderActiveReceiptTitle => 'Kuitansi pembayaran';
 }

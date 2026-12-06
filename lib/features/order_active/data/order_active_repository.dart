@@ -1,0 +1,121 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/network/api_client.dart';
+import '../../../core/network/api_envelope.dart';
+import '../../../core/network/api_exception.dart';
+import '../../../core/network/providers.dart';
+import 'order_active_models.dart';
+
+/// Contract data order aktif + bayar mock + sinkronisasi + kuitansi + batal
+/// (tiket 10) — semua endpoint lewat [ApiClient] (seam HTTP).
+///
+/// Backend:
+/// - aktif: `GET /users/active-order`
+/// - detail order: `GET /orders/{code}` (opsional fallback / dipakai polling)
+/// - mock pay: `POST /payments/mock-pay/{code}`
+/// - sinkronisasi: `POST /orders/{code}/sync-payment`
+/// - kuitansi: `GET /payments/receipt/{code}` alias `GET /orders/{code}/receipt`
+/// - batal: `POST /orders/{code}/cancel`
+class OrderActiveRepository {
+  OrderActiveRepository({required this.client});
+
+  final ApiClient client;
+
+  /// Order aktif (pending, 15 menit) milik customer — untuk floating banner
+  /// dan layar order aktif. Null bila tidak ada pesanan pending.
+  Future<ActiveOrder?> fetchActiveOrder() async {
+    final response = await client.get<Object?>('/users/active-order');
+    final data = _envelopeDataNullable(response);
+    if (data == null) return null;
+    try {
+      return ActiveOrder.fromJson(data);
+    } on TypeError {
+      throw ApiException(ApiExceptionKind.server);
+    }
+  }
+
+  /// Detail pesanan berdasar kode order — untuk sinkronisasi status dan
+  /// polling setelah mock-pay.
+  Future<ActiveOrder> fetchOrderDetail(String orderCode) async {
+    final response = await client.get<Object?>(
+      '/orders/${Uri.encodeComponent(orderCode)}',
+    );
+    return _mapData(response, ActiveOrder.fromJson);
+  }
+
+  /// Memproses pelunasan mock secara instan (tiket 10, dev mode).
+  Future<MockPayResult> mockPay(String orderCode) async {
+    final response = await client.post<Object?>(
+      '/payments/mock-pay/${Uri.encodeComponent(orderCode)}',
+    );
+    return _mapData(response, MockPayResult.fromJson);
+  }
+
+  /// Sinkronisasi ulang status pembayaran — memeriksa invoice Xendit dan
+  /// memperbarui order/tiket/refund bila webhook tertinggal.
+  Future<ActiveOrder> syncPayment(String orderCode) async {
+    final response = await client.post<Object?>(
+      '/orders/${Uri.encodeComponent(orderCode)}/sync-payment',
+    );
+    return _mapData(response, ActiveOrder.fromJson);
+  }
+
+  /// Kuitansi resmi — dicoba dari alias payments dulu; bila 404 dicoba alias
+  /// orders (backend punya dua rute).
+  Future<OrderReceipt> fetchReceipt(String orderCode) async {
+    final encoded = Uri.encodeComponent(orderCode);
+    ApiException? firstNotFound;
+    Object? paymentsResponse;
+    try {
+      paymentsResponse = await client.get<Object?>(
+        '/payments/receipt/$encoded',
+      );
+    } on ApiException catch (e) {
+      if (e.statusCode != 404) rethrow;
+      firstNotFound = e;
+    }
+    if (paymentsResponse != null) {
+      return _mapData(paymentsResponse, OrderReceipt.fromJson);
+    }
+    Object? ordersResponse;
+    try {
+      ordersResponse = await client.get<Object?>('/orders/$encoded/receipt');
+    } on ApiException catch (e) {
+      if (e.statusCode == 404 && firstNotFound != null) throw firstNotFound;
+      rethrow;
+    }
+    return _mapData(ordersResponse, OrderReceipt.fromJson);
+  }
+
+  /// Membatalkan pesanan pending — mengembalikan kuota hold dan kuota voucher.
+  Future<void> cancelOrder(String orderCode) async {
+    await client.post<Object?>(
+      '/orders/${Uri.encodeComponent(orderCode)}/cancel',
+    );
+  }
+
+  Map<String, Object?>? _envelopeDataNullable(Object? response) {
+    if (response is! Map<String, Object?>) {
+      throw ApiException(ApiExceptionKind.server);
+    }
+    final data = response['data'];
+    if (data == null) return null;
+    if (data is! Map<String, Object?>) {
+      throw ApiException(ApiExceptionKind.server);
+    }
+    return data;
+  }
+
+  T _mapData<T>(Object? response, T Function(Map<String, Object?> json) parse) {
+    final data = envelopeDataMap(response);
+    try {
+      return parse(data);
+    } on TypeError {
+      throw ApiException(ApiExceptionKind.server);
+    }
+  }
+}
+
+final orderActiveRepositoryProvider = Provider<OrderActiveRepository>(
+  (ref) => OrderActiveRepository(client: ref.watch(apiClientProvider)),
+);

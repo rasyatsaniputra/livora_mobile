@@ -218,5 +218,34 @@
   "bookmarkRemoved": "Event removed from bookmarks.",
   "bookmarkSaved": "Event saved to bookmarks.",
   "eventDetailBookmarkSave": "Save to bookmarks",
-  "eventDetailBookmarkRemove": "Remove from bookmarks"
+  "eventDetailBookmarkRemove": "Remove from bookmarks",
+  "orderActiveTitle": "Active order",
+  "orderActiveRefresh": "Refresh status",
+  "orderActiveRetry": "Try again",
+  "orderActiveEmpty": "No active order yet. Checkout from catalog to create an order.",
+  "orderActiveCancelled": "Order cancelled. Quota has been restored.",
+  "orderActiveBrowseCatalog": "Browse catalog",
+  "orderActiveStatusPending": "Awaiting payment",
+  "orderActiveStatusPaid": "Paid — tickets issued",
+  "orderActiveDeadline": "Payment due {deadline}",
+  "@orderActiveDeadline": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "orderActiveItems": "Ticket details",
+  "orderActivePay": "Pay (mock)",
+  "orderActivePaying": "Processing payment…",
+  "orderActiveCancel": "Cancel order",
+  "orderActiveCancelling": "Cancelling…",
+  "orderActiveCancelTitle": "Cancel order?",
+  "orderActiveCancelBody": "Ticket and voucher quota will be restored. This cannot be undone.",
+  "orderActiveCancelYes": "Cancel",
+  "orderActiveCancelNo": "Go back",
+  "orderActivePaidHint": "Order paid. Tickets are issued and receipt is available.",
+  "orderActiveReceipt": "View receipt",
+  "orderActiveReceiptLoading": "Loading receipt…",
+  "orderActiveReceiptTitle": "Payment receipt"
 }

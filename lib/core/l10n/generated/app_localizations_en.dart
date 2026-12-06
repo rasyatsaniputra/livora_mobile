@@ -468,4 +468,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventDetailBookmarkRemove => 'Remove from bookmarks';
+
+  @override
+  String get orderActiveTitle => 'Active order';
+
+  @override
+  String get orderActiveRefresh => 'Refresh status';
+
+  @override
+  String get orderActiveRetry => 'Try again';
+
+  @override
+  String get orderActiveEmpty =>
+      'No active order yet. Checkout from catalog to create an order.';
+
+  @override
+  String get orderActiveCancelled =>
+      'Order cancelled. Quota has been restored.';
+
+  @override
+  String get orderActiveBrowseCatalog => 'Browse catalog';
+
+  @override
+  String get orderActiveStatusPending => 'Awaiting payment';
+
+  @override
+  String get orderActiveStatusPaid => 'Paid — tickets issued';
+
+  @override
+  String orderActiveDeadline(String deadline) {
+    return 'Payment due $deadline';
+  }
+
+  @override
+  String get orderActiveItems => 'Ticket details';
+
+  @override
+  String get orderActivePay => 'Pay (mock)';
+
+  @override
+  String get orderActivePaying => 'Processing payment…';
+
+  @override
+  String get orderActiveCancel => 'Cancel order';
+
+  @override
+  String get orderActiveCancelling => 'Cancelling…';
+
+  @override
+  String get orderActiveCancelTitle => 'Cancel order?';
+
+  @override
+  String get orderActiveCancelBody =>
+      'Ticket and voucher quota will be restored. This cannot be undone.';
+
+  @override
+  String get orderActiveCancelYes => 'Cancel';
+
+  @override
+  String get orderActiveCancelNo => 'Go back';
+
+  @override
+  String get orderActivePaidHint =>
+      'Order paid. Tickets are issued and receipt is available.';
+
+  @override
+  String get orderActiveReceipt => 'View receipt';
+
+  @override
+  String get orderActiveReceiptLoading => 'Loading receipt…';
+
+  @override
+  String get orderActiveReceiptTitle => 'Payment receipt';
 }

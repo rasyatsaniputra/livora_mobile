@@ -11,6 +11,7 @@ import '../../features/catalog/presentation/catalog_screen.dart';
 import '../../features/catalog/presentation/event_detail_screen.dart';
 import '../../features/checkout/presentation/checkout_screen.dart';
 import '../../features/checkout/presentation/checkout_success_screen.dart';
+import '../../features/order_active/presentation/order_active_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../presentation/placeholder_screen.dart';
 import '../presentation/splash_screen.dart';
@@ -66,6 +67,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final l10n = AppLocalizations.of(context)!;
           return PlaceholderScreen(title: l10n.checkoutTitle);
         },
+      ),
+      // Order aktif (tiket 10) — di luar shell, dibuka dari sukses checkout.
+      GoRoute(
+        path: AppRoutes.orderActive,
+        builder: (context, state) => const OrderActiveScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _ShellScaffold(shell: shell),

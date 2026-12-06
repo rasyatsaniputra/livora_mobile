@@ -955,6 +955,138 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Hapus dari bookmark'**
   String get eventDetailBookmarkRemove;
+
+  /// No description provided for @orderActiveTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesanan aktif'**
+  String get orderActiveTitle;
+
+  /// No description provided for @orderActiveRefresh.
+  ///
+  /// In id, this message translates to:
+  /// **'Segarkan status'**
+  String get orderActiveRefresh;
+
+  /// No description provided for @orderActiveRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get orderActiveRetry;
+
+  /// No description provided for @orderActiveEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada pesanan aktif. Checkout dari katalog untuk membuat pesanan.'**
+  String get orderActiveEmpty;
+
+  /// No description provided for @orderActiveCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesanan dibatalkan. Kuota telah dikembalikan.'**
+  String get orderActiveCancelled;
+
+  /// No description provided for @orderActiveBrowseCatalog.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelajahi katalog'**
+  String get orderActiveBrowseCatalog;
+
+  /// No description provided for @orderActiveStatusPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu pembayaran'**
+  String get orderActiveStatusPending;
+
+  /// No description provided for @orderActiveStatusPaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Lunas — tiket telah terbit'**
+  String get orderActiveStatusPaid;
+
+  /// No description provided for @orderActiveDeadline.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas pembayaran {deadline}'**
+  String orderActiveDeadline(String deadline);
+
+  /// No description provided for @orderActiveItems.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian tiket'**
+  String get orderActiveItems;
+
+  /// No description provided for @orderActivePay.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar (mock)'**
+  String get orderActivePay;
+
+  /// No description provided for @orderActivePaying.
+  ///
+  /// In id, this message translates to:
+  /// **'Memproses pembayaran…'**
+  String get orderActivePaying;
+
+  /// No description provided for @orderActiveCancel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan pesanan'**
+  String get orderActiveCancel;
+
+  /// No description provided for @orderActiveCancelling.
+  ///
+  /// In id, this message translates to:
+  /// **'Membatalkan…'**
+  String get orderActiveCancelling;
+
+  /// No description provided for @orderActiveCancelTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan pesanan?'**
+  String get orderActiveCancelTitle;
+
+  /// No description provided for @orderActiveCancelBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Kuota tiket dan voucher akan dikembalikan. Pesanan tidak dapat dipulihkan.'**
+  String get orderActiveCancelBody;
+
+  /// No description provided for @orderActiveCancelYes.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan'**
+  String get orderActiveCancelYes;
+
+  /// No description provided for @orderActiveCancelNo.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali'**
+  String get orderActiveCancelNo;
+
+  /// No description provided for @orderActivePaidHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesanan lunas. Tiket telah diterbitkan dan kuitansi tersedia.'**
+  String get orderActivePaidHint;
+
+  /// No description provided for @orderActiveReceipt.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat kuitansi'**
+  String get orderActiveReceipt;
+
+  /// No description provided for @orderActiveReceiptLoading.
+  ///
+  /// In id, this message translates to:
+  /// **'Memuat kuitansi…'**
+  String get orderActiveReceiptLoading;
+
+  /// No description provided for @orderActiveReceiptTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kuitansi pembayaran'**
+  String get orderActiveReceiptTitle;
 }
 
 class _AppLocalizationsDelegate
