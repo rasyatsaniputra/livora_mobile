@@ -628,5 +628,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketDetailTransferSuccess => 'Ticket holder updated.';
 
   @override
+  String get ticketDetailTransferDisabledHint =>
+      'Used or cancelled tickets cannot be transferred.';
+
+  @override
   String get ticketDetailQrPayloadLabel => 'QR payload';
 }

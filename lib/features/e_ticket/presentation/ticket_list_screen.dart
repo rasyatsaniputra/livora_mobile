@@ -34,15 +34,18 @@ class _TicketListScreenState extends ConsumerState<TicketListScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.ticketsTitle)),
-      body: switch (state) {
-        EticketListLoading() => const Center(child: CircularProgressIndicator()),
-        EticketListFailed(:final kind) => _ErrorView(
-          kind: kind,
-          onRetry: () => ref.read(eticketListControllerProvider.notifier).retry(),
-        ),
-        EticketListReady(:final tickets) =>
-          tickets.isEmpty ? _EmptyView(l10n: l10n) : _ListView(tickets: tickets),
-      },
+      body: RefreshIndicator(
+        onRefresh: () => ref.read(eticketListControllerProvider.notifier).load(),
+        child: switch (state) {
+          EticketListLoading() => const Center(child: CircularProgressIndicator()),
+          EticketListFailed(:final kind) => _ErrorView(
+            kind: kind,
+            onRetry: () => ref.read(eticketListControllerProvider.notifier).retry(),
+          ),
+          EticketListReady(:final tickets) =>
+            tickets.isEmpty ? _EmptyView(l10n: l10n) : _ListView(tickets: tickets),
+        },
+      ),
     );
   }
 }

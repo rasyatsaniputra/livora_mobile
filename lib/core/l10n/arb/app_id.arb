@@ -276,5 +276,6 @@
   "ticketDetailTransferSubmitting": "Menyimpan…",
   "ticketDetailTransferInvalid": "Nama pemegang minimal 2 karakter.",
   "ticketDetailTransferSuccess": "Pemegang tiket diperbarui.",
+  "ticketDetailTransferDisabledHint": "Tiket yang sudah dipakai/dibatalkan tidak dapat dialihkan.",
   "ticketDetailQrPayloadLabel": "QR payload"
 }
