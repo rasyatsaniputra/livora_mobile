@@ -58,5 +58,40 @@ void main() {
         )),
       );
     });
+
+    test('pesan alasan pada error 4xx tersedia lewat serverMessage', () async {
+      // Envelope error Soundtix: {success:false, error_code, message, ...}
+      // — pesan inilah yang ditampilkan untuk penolakan voucher/kuota.
+      final client = ApiClient(
+        adapter: FakeHttpAdapter(400, {
+          'success': false,
+          'error_code': 'ERROR',
+          'message': 'Kode voucher tidak valid atau tidak aktif',
+        }),
+      );
+
+      await expectLater(
+        client.post<void>('/vouchers/validate'),
+        throwsA(isA<ApiException>()
+            .having((e) => e.kind, 'kind', ApiExceptionKind.request)
+            .having((e) => e.serverMessage, 'serverMessage',
+                'Kode voucher tidak valid atau tidak aktif')),
+      );
+    });
+
+    test('serverMessage null bila error tanpa pesan', () async {
+      final client = ApiClient(
+        adapter: FakeHttpAdapter(500, {'error': 'unavailable'}),
+      );
+
+      await expectLater(
+        client.get<void>('/health/'),
+        throwsA(isA<ApiException>().having(
+          (e) => e.serverMessage,
+          'serverMessage',
+          isNull,
+        )),
+      );
+    });
   });
 }

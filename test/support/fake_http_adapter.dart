@@ -115,6 +115,14 @@ class FakeHttpAdapter implements HttpClientAdapter {
       }
       current = queue[_queueIndex++];
     }
+    // Status negatif di antrean juga meniru server mati (mis. checkout
+    // gagal koneksi setelah halaman dimuat).
+    if (current.statusCode < 0) {
+      throw DioException.connectionError(
+        requestOptions: options,
+        reason: 'connection refused (emulasi server mati)',
+      );
+    }
     return ResponseBody.fromString(
       jsonEncode(current.body),
       current.statusCode,

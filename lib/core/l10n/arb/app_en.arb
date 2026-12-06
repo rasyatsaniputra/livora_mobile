@@ -155,6 +155,60 @@
   "eventDetailOrganizerUnknown": "Organizer unknown",
   "eventDetailContinue": "Continue to booking",
   "checkoutTitle": "Booking",
+  "checkoutRetry": "Try again",
+  "checkoutEventLabel": "Event",
+  "checkoutQty": "Quantity",
+  "checkoutMaxPerOrder": "Max {count} tickets per order",
+  "@checkoutMaxPerOrder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutVoucherLabel": "Voucher code",
+  "checkoutVoucherHint": "E.g. SOUNDTIXUKK",
+  "checkoutVoucherApply": "Apply",
+  "checkoutVoucherApplying": "Checking…",
+  "checkoutVoucherApplied": "Voucher {code} applied",
+  "@checkoutVoucherApplied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutVoucherRemove": "Remove voucher",
+  "checkoutSummary": "Order summary",
+  "checkoutSubtotal": "Subtotal",
+  "checkoutDiscount": "Voucher discount",
+  "checkoutPlatformFee": "Service fee (5%)",
+  "checkoutTotal": "Total to pay",
+  "checkoutPlaceOrder": "Checkout",
+  "checkoutPlacing": "Processing checkout…",
+  "checkoutSelectFirst": "Pick a ticket first.",
+  "checkoutSuccessTitle": "Order created",
+  "checkoutSuccessBody": "Your order is recorded. Complete the payment before {deadline}.",
+  "@checkoutSuccessBody": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutSuccessNoDeadline": "Your order is recorded.",
+  "checkoutSuccessOrderCode": "Order code",
+  "checkoutStatusPending": "Awaiting payment",
+  "checkoutSuccessItems": "Ticket details",
+  "checkoutItemQty": "{count} tickets",
+  "@checkoutItemQty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutSuccessBack": "Back to catalog",
   "bookmarksTitle": "Saved events",
   "bookmarksEmptyTitle": "No saved events yet",
   "bookmarksEmptyBody": "Tap the bookmark icon on an event's detail page to save it here.",

@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserProfile {
 
-@JsonKey(fromJson: _idFromJson) String? get id; String get email; String get username;@JsonKey(name: 'no_hp') String? get noHp; String? get role;
+@JsonKey(fromJson: _idFromJson) String? get id; String get email;/// Nama tampilan akun — kontrak API Soundtix menyebutnya `username`.
+ String get username;@JsonKey(name: 'no_hp') String? get noHp; String? get role;
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -224,6 +225,7 @@ class _UserProfile implements UserProfile {
 
 @override@JsonKey(fromJson: _idFromJson) final  String? id;
 @override final  String email;
+/// Nama tampilan akun — kontrak API Soundtix menyebutnya `username`.
 @override final  String username;
 @override@JsonKey(name: 'no_hp') final  String? noHp;
 @override final  String? role;

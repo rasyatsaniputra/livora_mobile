@@ -353,6 +353,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutTitle => 'Booking';
 
   @override
+  String get checkoutRetry => 'Try again';
+
+  @override
+  String get checkoutEventLabel => 'Event';
+
+  @override
+  String get checkoutQty => 'Quantity';
+
+  @override
+  String checkoutMaxPerOrder(int count) {
+    return 'Max $count tickets per order';
+  }
+
+  @override
+  String get checkoutVoucherLabel => 'Voucher code';
+
+  @override
+  String get checkoutVoucherHint => 'E.g. SOUNDTIXUKK';
+
+  @override
+  String get checkoutVoucherApply => 'Apply';
+
+  @override
+  String get checkoutVoucherApplying => 'Checking…';
+
+  @override
+  String checkoutVoucherApplied(String code) {
+    return 'Voucher $code applied';
+  }
+
+  @override
+  String get checkoutVoucherRemove => 'Remove voucher';
+
+  @override
+  String get checkoutSummary => 'Order summary';
+
+  @override
+  String get checkoutSubtotal => 'Subtotal';
+
+  @override
+  String get checkoutDiscount => 'Voucher discount';
+
+  @override
+  String get checkoutPlatformFee => 'Service fee (5%)';
+
+  @override
+  String get checkoutTotal => 'Total to pay';
+
+  @override
+  String get checkoutPlaceOrder => 'Checkout';
+
+  @override
+  String get checkoutPlacing => 'Processing checkout…';
+
+  @override
+  String get checkoutSelectFirst => 'Pick a ticket first.';
+
+  @override
+  String get checkoutSuccessTitle => 'Order created';
+
+  @override
+  String checkoutSuccessBody(String deadline) {
+    return 'Your order is recorded. Complete the payment before $deadline.';
+  }
+
+  @override
+  String get checkoutSuccessNoDeadline => 'Your order is recorded.';
+
+  @override
+  String get checkoutSuccessOrderCode => 'Order code';
+
+  @override
+  String get checkoutStatusPending => 'Awaiting payment';
+
+  @override
+  String get checkoutSuccessItems => 'Ticket details';
+
+  @override
+  String checkoutItemQty(int count) {
+    return '$count tickets';
+  }
+
+  @override
+  String get checkoutSuccessBack => 'Back to catalog';
+
+  @override
   String get bookmarksTitle => 'Saved events';
 
   @override

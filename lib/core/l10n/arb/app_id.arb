@@ -155,6 +155,60 @@
   "eventDetailOrganizerUnknown": "Penyelenggara belum diketahui",
   "eventDetailContinue": "Lanjut ke pemesanan",
   "checkoutTitle": "Pemesanan",
+  "checkoutRetry": "Coba lagi",
+  "checkoutEventLabel": "Event",
+  "checkoutQty": "Jumlah",
+  "checkoutMaxPerOrder": "Maksimal {count} tiket per pesanan",
+  "@checkoutMaxPerOrder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutVoucherLabel": "Kode voucher",
+  "checkoutVoucherHint": "Mis. SOUNDTIXUKK",
+  "checkoutVoucherApply": "Terapkan",
+  "checkoutVoucherApplying": "Memeriksa…",
+  "checkoutVoucherApplied": "Voucher {code} diterapkan",
+  "@checkoutVoucherApplied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutVoucherRemove": "Hapus voucher",
+  "checkoutSummary": "Ringkasan pesanan",
+  "checkoutSubtotal": "Subtotal",
+  "checkoutDiscount": "Potongan voucher",
+  "checkoutPlatformFee": "Biaya layanan (5%)",
+  "checkoutTotal": "Total bayar",
+  "checkoutPlaceOrder": "Checkout",
+  "checkoutPlacing": "Memproses checkout…",
+  "checkoutSelectFirst": "Pilih tiket terlebih dulu.",
+  "checkoutSuccessTitle": "Pesanan dibuat",
+  "checkoutSuccessBody": "Pesanan kamu tercatat resmi. Selesaikan pembayaran sebelum {deadline}.",
+  "@checkoutSuccessBody": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutSuccessNoDeadline": "Pesanan kamu tercatat resmi.",
+  "checkoutSuccessOrderCode": "Kode order",
+  "checkoutStatusPending": "Menunggu pembayaran",
+  "checkoutSuccessItems": "Rincian tiket",
+  "checkoutItemQty": "{count} tiket",
+  "@checkoutItemQty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutSuccessBack": "Kembali ke katalog",
   "bookmarksTitle": "Event tersimpan",
   "bookmarksEmptyTitle": "Belum ada event tersimpan",
   "bookmarksEmptyBody": "Ketuk ikon bookmark di detail event untuk menyimpannya di sini.",

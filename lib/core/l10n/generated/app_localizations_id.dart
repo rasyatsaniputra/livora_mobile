@@ -352,6 +352,92 @@ class AppLocalizationsId extends AppLocalizations {
   String get checkoutTitle => 'Pemesanan';
 
   @override
+  String get checkoutRetry => 'Coba lagi';
+
+  @override
+  String get checkoutEventLabel => 'Event';
+
+  @override
+  String get checkoutQty => 'Jumlah';
+
+  @override
+  String checkoutMaxPerOrder(int count) {
+    return 'Maksimal $count tiket per pesanan';
+  }
+
+  @override
+  String get checkoutVoucherLabel => 'Kode voucher';
+
+  @override
+  String get checkoutVoucherHint => 'Mis. SOUNDTIXUKK';
+
+  @override
+  String get checkoutVoucherApply => 'Terapkan';
+
+  @override
+  String get checkoutVoucherApplying => 'Memeriksa…';
+
+  @override
+  String checkoutVoucherApplied(String code) {
+    return 'Voucher $code diterapkan';
+  }
+
+  @override
+  String get checkoutVoucherRemove => 'Hapus voucher';
+
+  @override
+  String get checkoutSummary => 'Ringkasan pesanan';
+
+  @override
+  String get checkoutSubtotal => 'Subtotal';
+
+  @override
+  String get checkoutDiscount => 'Potongan voucher';
+
+  @override
+  String get checkoutPlatformFee => 'Biaya layanan (5%)';
+
+  @override
+  String get checkoutTotal => 'Total bayar';
+
+  @override
+  String get checkoutPlaceOrder => 'Checkout';
+
+  @override
+  String get checkoutPlacing => 'Memproses checkout…';
+
+  @override
+  String get checkoutSelectFirst => 'Pilih tiket terlebih dulu.';
+
+  @override
+  String get checkoutSuccessTitle => 'Pesanan dibuat';
+
+  @override
+  String checkoutSuccessBody(String deadline) {
+    return 'Pesanan kamu tercatat resmi. Selesaikan pembayaran sebelum $deadline.';
+  }
+
+  @override
+  String get checkoutSuccessNoDeadline => 'Pesanan kamu tercatat resmi.';
+
+  @override
+  String get checkoutSuccessOrderCode => 'Kode order';
+
+  @override
+  String get checkoutStatusPending => 'Menunggu pembayaran';
+
+  @override
+  String get checkoutSuccessItems => 'Rincian tiket';
+
+  @override
+  String checkoutItemQty(int count) {
+    return '$count tiket';
+  }
+
+  @override
+  String get checkoutSuccessBack => 'Kembali ke katalog';
+
+  @override
   String get bookmarksTitle => 'Event tersimpan';
 
   @override
