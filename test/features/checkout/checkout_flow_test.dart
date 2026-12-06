@@ -129,6 +129,7 @@ void main() {
       find.byKey(const Key('checkoutVoucherField')),
       'SOUNDTIXUKK',
     );
+    await tester.pump();
     await tester.tap(find.byKey(const Key('checkoutVoucherApplyButton')));
     await tester.pumpAndSettle();
 
@@ -159,6 +160,7 @@ void main() {
       find.byKey(const Key('checkoutVoucherField')),
       'LAPSED',
     );
+    await tester.pump();
     await tester.tap(find.byKey(const Key('checkoutVoucherApplyButton')));
     await tester.pumpAndSettle();
 

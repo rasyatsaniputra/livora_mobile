@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_exception.dart';
@@ -93,24 +95,34 @@ final class CheckoutReady extends CheckoutState {
     discount: voucher?.discountAmount ?? 0,
   );
 
-  /// Salin state dengan perubahan — penugasan langsung: beri `null` untuk
-  /// menghapus (mis. voucher dihapus), dan kirim nilai lama untuk
-  /// mempertahankannya.
+  /// Penanda "tidak diubah" untuk [copyWith] — field nullable bisa disetel
+  /// `null` secara eksplisit (mis. menghapus voucher) tanpa kehilangan
+  /// nilai lama pada field lain.
+  static const _absent = Object();
+
+  /// Salin state dengan perubahan; field yang tidak dikirim mempertahankan
+  /// nilai lamanya.
   CheckoutReady copyWith({
     Map<String, int>? quantities,
-    VoucherPreview? voucher,
-    CheckoutRejection? voucherError,
+    Object? voucher = _absent,
+    Object? voucherError = _absent,
     bool? submitting,
-    CheckoutRejection? submitError,
-    CheckoutOrder? completedOrder,
+    Object? submitError = _absent,
+    Object? completedOrder = _absent,
   }) => CheckoutReady(
     detail: detail,
     quantities: quantities ?? this.quantities,
-    voucher: voucher,
-    voucherError: voucherError,
+    voucher: voucher == _absent ? this.voucher : voucher as VoucherPreview?,
+    voucherError: voucherError == _absent
+        ? this.voucherError
+        : voucherError as CheckoutRejection?,
     submitting: submitting ?? this.submitting,
-    submitError: submitError,
-    completedOrder: completedOrder,
+    submitError: submitError == _absent
+        ? this.submitError
+        : submitError as CheckoutRejection?,
+    completedOrder: completedOrder == _absent
+        ? this.completedOrder
+        : completedOrder as CheckoutOrder?,
   );
 }
 
@@ -163,19 +175,6 @@ class CheckoutController extends Notifier<CheckoutState> {
     );
   }
 
-  /// Menetapkan batas maksimum saat kuota berubah; dipakai layar untuk
-  /// mendapatkan batas efektif satu kategori.
-  int setMaxQty(String categoryId, int requested) {
-    final category = _categoryOf(categoryId);
-    if (category == null) return 0;
-    final max = maxQtyFor(category);
-    final effective = requested < max ? requested : max;
-    if (effective < (_state.quantities[categoryId] ?? 0)) {
-      _setQty(categoryId, effective);
-    }
-    return effective;
-  }
-
   /// Naikkan jumlah satu kategori — mentok di batas kuota/per transaksi.
   int increment(String categoryId) {
     final current = _state.quantities[categoryId] ?? 0;
@@ -196,6 +195,13 @@ class CheckoutController extends Notifier<CheckoutState> {
   /// Subtotal dari pilihan tiket saat ini.
   int get subtotal => _state.subtotal;
 
+  /// Penyebab penolakan dari error apa pun: alasan backend bila ada,
+  /// selain itu jenis error untuk pesan generik di layar.
+  CheckoutRejection _rejectionOf(Object error) => switch (error) {
+    ApiException e => CheckoutRejection(e.kind, serverMessage: e.serverMessage),
+    _ => const CheckoutRejection(ApiExceptionKind.request),
+  };
+
   /// Mencoba kode voucher: potongan tampil bila valid; ditolak dengan
   /// alasan (pesan backend untuk 4xx, jenis error untuk pesan generik).
   Future<void> applyVoucher(String code) async {
@@ -208,48 +214,20 @@ class CheckoutController extends Notifier<CheckoutState> {
         subtotal: subtotal,
       );
       if (!ref.mounted) return;
-      state = _state.copyWith(
-        voucher: voucher,
-        voucherError: null,
-        quantities: _state.quantities,
-        submitting: _state.submitting,
-        submitError: _state.submitError,
-        completedOrder: _state.completedOrder,
-      );
+      state = _state.copyWith(voucher: voucher, voucherError: null);
     } on ApiException catch (e) {
       if (!ref.mounted) return;
       // Voucher yang sudah terpasang dipertahankan; alasan baru tampil.
-      state = _state.copyWith(
-        voucher: _state.voucher,
-        voucherError: CheckoutRejection(e.kind, serverMessage: e.serverMessage),
-        quantities: _state.quantities,
-        submitting: _state.submitting,
-        submitError: _state.submitError,
-        completedOrder: _state.completedOrder,
-      );
-    } on Exception {
+      state = _state.copyWith(voucherError: _rejectionOf(e));
+    } on Exception catch (e) {
       if (!ref.mounted) return;
-      state = _state.copyWith(
-        voucher: _state.voucher,
-        voucherError: const CheckoutRejection(ApiExceptionKind.request),
-        quantities: _state.quantities,
-        submitting: _state.submitting,
-        submitError: _state.submitError,
-        completedOrder: _state.completedOrder,
-      );
+      state = _state.copyWith(voucherError: _rejectionOf(e));
     }
   }
 
   /// Menghapus voucher yang sedang dipakai; potongan hilang.
   void removeVoucher() {
-    state = _state.copyWith(
-      voucher: null,
-      voucherError: null,
-      quantities: _state.quantities,
-      submitting: _state.submitting,
-      submitError: _state.submitError,
-      completedOrder: _state.completedOrder,
-    );
+    state = _state.copyWith(voucher: null, voucherError: null);
   }
 
   /// Membuat pesanan dari pilihan saat ini. Mengembalikan pesanan bila
@@ -271,35 +249,15 @@ class CheckoutController extends Notifier<CheckoutState> {
         voucherCode: current.voucher?.code,
       );
       if (!ref.mounted) return null;
-      state = _state.copyWith(
-        submitting: false,
-        completedOrder: order,
-        quantities: _state.quantities,
-        voucher: _state.voucher,
-        voucherError: _state.voucherError,
-      );
+      state = _state.copyWith(submitting: false, completedOrder: order);
       return order;
     } on ApiException catch (e) {
       if (!ref.mounted) return null;
-      state = _state.copyWith(
-        submitting: false,
-        submitError: CheckoutRejection(e.kind, serverMessage: e.serverMessage),
-        quantities: _state.quantities,
-        voucher: _state.voucher,
-        voucherError: _state.voucherError,
-        completedOrder: _state.completedOrder,
-      );
+      state = _state.copyWith(submitting: false, submitError: _rejectionOf(e));
       return null;
-    } on Exception {
+    } on Exception catch (e) {
       if (!ref.mounted) return null;
-      state = _state.copyWith(
-        submitting: false,
-        submitError: const CheckoutRejection(ApiExceptionKind.request),
-        quantities: _state.quantities,
-        voucher: _state.voucher,
-        voucherError: _state.voucherError,
-        completedOrder: _state.completedOrder,
-      );
+      state = _state.copyWith(submitting: false, submitError: _rejectionOf(e));
       return null;
     }
   }
@@ -330,6 +288,38 @@ class CheckoutController extends Notifier<CheckoutState> {
       quantities: {..._state.quantities, categoryId: qty},
       submitError: null,
     );
+    // Subtotal berubah — pratinjau voucher terpasang divalidasi ulang di
+    // latar agar potongan yang tampil tidak basi (mis. potongan persen
+    // terhadap subtotal lama, atau minimum belanja tak terpenuhi lagi).
+    if (_state.voucher != null) {
+      unawaited(_revalidateVoucher());
+    }
+  }
+
+  /// Voucher terpasang divalidasi ulang terhadap subtotal terkini. Bila
+  /// tidak lagi berlaku (kedaluwarsa, minimum belanja, kuota habis),
+  /// voucher dilepas dan alasannya tampil.
+  Future<void> _revalidateVoucher() async {
+    final code = _state.voucher?.code;
+    if (code == null) return;
+    try {
+      final voucher = await _repository.validateVoucher(
+        code: code,
+        eventId: eventId,
+        subtotal: subtotal,
+      );
+      if (!ref.mounted) return;
+      // Pengguna mungkin mengganti/menghapus voucher saat proses berjalan;
+      // jangan timpa keputusan itu dengan hasil usang.
+      if (_state.voucher?.code != code) return;
+      state = _state.copyWith(voucher: voucher, voucherError: null);
+    } on ApiException catch (e) {
+      if (!ref.mounted || _state.voucher?.code != code) return;
+      state = _state.copyWith(voucher: null, voucherError: _rejectionOf(e));
+    } on Exception catch (e) {
+      if (!ref.mounted || _state.voucher?.code != code) return;
+      state = _state.copyWith(voucher: null, voucherError: _rejectionOf(e));
+    }
   }
 }
 

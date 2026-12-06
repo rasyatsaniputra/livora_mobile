@@ -3,9 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/presentation/currency_format.dart';
 import '../../../core/router/app_routes.dart';
 import '../../checkout/data/checkout_models.dart';
+import 'price_row.dart';
 
 /// Argumen navigasi ke layar ringkasan pesanan — pesanan hasil checkout
 /// beserta nama event untuk konteks tampilan.
@@ -71,7 +71,7 @@ class CheckoutSuccessScreen extends StatelessWidget {
           const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
-            child: FilledButton(
+            child: FilledButton.tonal(
               key: const Key('checkoutSuccessBackButton'),
               onPressed: () => context.go(AppRoutes.catalog),
               child: Text(l10n.checkoutSuccessBack),
@@ -177,65 +177,30 @@ class _TotalsCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _Row(
-            label: l10n.checkoutSubtotal,
-            value: formatRupiah(order.totalAmount),
-          ),
+          PriceRow(label: l10n.checkoutSubtotal, value: order.totalAmount),
           if (order.discountAmount > 0) ...[
             const SizedBox(height: 6),
-            _Row(
+            PriceRow(
               label: l10n.checkoutDiscount,
-              value: '− ${formatRupiah(order.discountAmount)}',
+              value: order.discountAmount,
+              prefixed: true,
               color: theme.colorScheme.primary,
             ),
           ],
           const SizedBox(height: 6),
-          _Row(
-            label: l10n.checkoutPlatformFee,
-            value: formatRupiah(order.platformFee),
-          ),
+          PriceRow(label: l10n.checkoutPlatformFee, value: order.platformFee),
           Divider(
             height: 16,
             thickness: 1,
             color: theme.colorScheme.outlineVariant,
           ),
-          _Row(
+          PriceRow(
             label: l10n.checkoutTotal,
-            value: formatRupiah(order.finalAmount),
+            value: order.finalAmount,
             emphasized: true,
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Row extends StatelessWidget {
-  const _Row({
-    required this.label,
-    required this.value,
-    this.emphasized = false,
-    this.color,
-  });
-
-  final String label;
-  final String value;
-  final bool emphasized;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final style = theme.textTheme.bodyMedium?.copyWith(
-      fontWeight: emphasized ? FontWeight.w700 : FontWeight.w400,
-      color: color,
-    );
-
-    return Row(
-      children: [
-        Expanded(child: Text(label, style: style)),
-        Text(value, style: style),
-      ],
     );
   }
 }

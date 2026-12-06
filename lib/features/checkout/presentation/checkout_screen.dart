@@ -10,6 +10,7 @@ import '../../../core/router/app_routes.dart';
 import '../../catalog/data/event_detail.dart';
 import 'checkout_controller.dart';
 import 'checkout_success_screen.dart';
+import 'price_row.dart';
 
 /// Halaman checkout (tiket 09): pilih jumlah tiket per kategori dengan
 /// validasi kuota, masukkan kode voucher (potongan tampil bila valid,
@@ -143,7 +144,11 @@ class _CheckoutBody extends ConsumerWidget {
                     onDecrement: () => controller.decrement(category.id ?? ''),
                   ),
               const SizedBox(height: 24),
-              _VoucherSection(state: state, eventId: eventId),
+              _VoucherSection(
+                state: state,
+                eventId: eventId,
+                canApply: totalQty > 0,
+              ),
               const SizedBox(height: 24),
               _SectionTitle(title: l10n.checkoutSummary),
               const SizedBox(height: 8),
@@ -206,9 +211,10 @@ class _CheckoutBody extends ConsumerWidget {
     );
     final eventName = detail is CheckoutReady ? detail.detail.name : '';
     context.push(
-      AppRoutes.checkoutSuccessPath,
+      AppRoutes.checkoutSuccess,
       extra: CheckoutSuccessArgs(order: order, eventName: eventName),
-    );  }
+    );
+  }
 }
 
 /// Alasan penolakan untuk ditampilkan: pesan spesifik dari backend bila
@@ -358,7 +364,6 @@ class _QtyStepper extends StatelessWidget {
       children: [
         IconButton.outlined(
           key: Key('checkoutQtyMinus_$categoryId'),
-          tooltip: '−',
           onPressed: qty <= 0 ? null : onDecrement,
           icon: const Icon(Icons.remove, size: 18),
         ),
@@ -373,7 +378,6 @@ class _QtyStepper extends StatelessWidget {
         ),
         IconButton.outlined(
           key: Key('checkoutQtyPlus_$categoryId'),
-          tooltip: '+',
           onPressed: qty >= maxQty ? null : onIncrement,
           icon: const Icon(Icons.add, size: 18),
         ),
@@ -383,10 +387,18 @@ class _QtyStepper extends StatelessWidget {
 }
 
 class _VoucherSection extends ConsumerStatefulWidget {
-  const _VoucherSection({required this.state, required this.eventId});
+  const _VoucherSection({
+    required this.state,
+    required this.eventId,
+    required this.canApply,
+  });
 
   final CheckoutReady state;
   final String eventId;
+
+  /// Terapkan hanya mungkin setelah ada tiket terpilih — tanpa ini
+  /// permintaan validasi pasti ditolak dan tombolnya terasa mati.
+  final bool canApply;
 
   @override
   ConsumerState<_VoucherSection> createState() => _VoucherSectionState();
@@ -394,6 +406,17 @@ class _VoucherSection extends ConsumerStatefulWidget {
 
 class _VoucherSectionState extends ConsumerState<_VoucherSection> {
   final _codeController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // Bangun ulang tiap ketikan agar tombol terapkan mengikuti isi field.
+    _codeController.addListener(_onCodeChanged);
+  }
+
+  void _onCodeChanged() {
+    if (mounted) setState(() {});
+  }
 
   @override
   void dispose() {
@@ -411,6 +434,9 @@ class _VoucherSectionState extends ConsumerState<_VoucherSection> {
     );
 
     final voucher = state.voucher;
+    final canApply =
+        widget.canApply && voucher == null && !state.submitting;
+    final hasCode = _codeController.text.trim().isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -434,7 +460,7 @@ class _VoucherSectionState extends ConsumerState<_VoucherSection> {
             const SizedBox(width: 8),
             FilledButton.tonal(
               key: const Key('checkoutVoucherApplyButton'),
-              onPressed: voucher == null
+              onPressed: canApply && hasCode
                   ? () => controller.applyVoucher(_codeController.text)
                   : null,
               child: Text(l10n.checkoutVoucherApply),
@@ -499,68 +525,41 @@ class _SummaryCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _SummaryRow(label: l10n.checkoutSubtotal, value: totals.subtotal),
+          PriceRow(
+            label: l10n.checkoutSubtotal,
+            value: totals.subtotal,
+            key: const Key('checkoutSummarySubtotal'),
+          ),
           if (totals.discount > 0) ...[
             const SizedBox(height: 6),
-            _SummaryRow(
+            PriceRow(
               label: l10n.checkoutDiscount,
               value: totals.discount,
               emphasized: true,
               prefixed: true,
+              color: theme.colorScheme.primary,
+              key: const Key('checkoutSummaryDiscount'),
             ),
           ],
           const SizedBox(height: 6),
-          _SummaryRow(label: l10n.checkoutPlatformFee, value: totals.platformFee),
+          PriceRow(
+            label: l10n.checkoutPlatformFee,
+            value: totals.platformFee,
+            key: const Key('checkoutSummaryPlatformFee'),
+          ),
           Divider(
             height: 16,
             thickness: 1,
             color: theme.colorScheme.outlineVariant,
           ),
-          _SummaryRow(
+          PriceRow(
             label: l10n.checkoutTotal,
             value: totals.finalAmount,
             emphasized: true,
+            key: const Key('checkoutSummaryTotal'),
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SummaryRow extends StatelessWidget {
-  const _SummaryRow({
-    required this.label,
-    required this.value,
-    this.emphasized = false,
-    this.prefixed = false,
-  });
-
-  final String label;
-  final int value;
-  final bool emphasized;
-
-  /// Tanda kurang (−) sebelum angka — untuk baris potongan.
-  final bool prefixed;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final style = theme.textTheme.bodyMedium?.copyWith(
-      fontWeight: emphasized ? FontWeight.w700 : FontWeight.w400,
-    );
-    final formatted = prefixed
-        ? '− ${formatRupiah(value)}'
-        : formatRupiah(value);
-
-    return Row(
-      children: [
-        Expanded(child: Text(label, style: style)),
-        Text(
-          formatted,
-          key: Key('checkoutSummary_${label.replaceAll(' ', '_')}'),
-          style: style,
-        ),
-      ],
     );
   }
 }

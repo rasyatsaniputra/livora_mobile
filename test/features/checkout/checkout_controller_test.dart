@@ -56,9 +56,6 @@ void main() {
     await controller.load();
 
     // Kena batas maksimum per transaksi (2) sebelum kuota (3).
-    expect(controller.setMaxQty('1', 99), 2);
-    // Kena batas eksplisit yang lebih kecil.
-    expect(controller.setMaxQty('1', 1), 1);
     // Bertahap: naik-turun dalam batas.
     expect(controller.increment('1'), 1);
     expect(controller.increment('1'), 2);
@@ -176,6 +173,73 @@ void main() {
     expect(ready.voucherError, isNull);
     expect(ready.totals.discount, 0);
     expect(ready.totals.finalAmount, 1575000);
+  });
+
+  test('ubah jumlah dengan voucher terpasang: pratinjau divalidasi ulang',
+      () async {
+    final adapter = FakeHttpAdapter.queue([
+      FakeResponse(200, eventDetailResponse()),
+      FakeResponse(200, voucherValidateResponse()),
+      // Subtotal baru 3.000.000 (2 tiket VIP): potongan 20% = 600.000,
+      // biaya 5% dari 2.400.000 = 120.000, total 2.520.000.
+      FakeResponse(
+        200,
+        voucherValidateResponse(
+          voucherValidateJson(
+            diskonAmount: 600000,
+            platformFee: 120000,
+            netTicketAmount: 2400000,
+            finalAmount: 2520000,
+          ),
+        ),
+      ),
+    ]);
+    final container = containerFor(adapter);
+    final controller = controllerOf(container, '1');
+    await controller.load();
+    controller.increment('1');
+    await controller.applyVoucher('SOUNDTIXUKK');
+
+    controller.increment('1'); // qty 2 → subtotal berubah
+    // Rantai validasi ulang berjalan di latar; beri giliran event loop.
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+
+    final ready =
+        container.read(checkoutControllerProvider('1')) as CheckoutReady;
+    expect(ready.voucher?.discountAmount, 600000);
+    expect(ready.totals.subtotal, 3000000);
+    expect(ready.totals.finalAmount, 2520000);
+    // Validasi ulang dikirim dengan subtotal terbaru.
+    expect(Uri.parse(adapter.requests.last.url).path, '/vouchers/validate');
+    expect((adapter.requests.last.body as Map)['subtotal'], 3000000);
+  });
+
+  test('voucher tak lagi berlaku untuk subtotal baru: lepas dengan alasan',
+      () async {
+    final adapter = FakeHttpAdapter.queue([
+      FakeResponse(200, eventDetailResponse()),
+      FakeResponse(200, voucherValidateResponse()),
+      FakeResponse(400, {
+        'success': false,
+        'message': 'Minimum transaksi untuk voucher ini adalah Rp 1.000.000',
+      }),
+    ]);
+    final container = containerFor(adapter);
+    final controller = controllerOf(container, '1');
+    await controller.load();
+    controller.increment('1');
+    await controller.applyVoucher('SOUNDTIXUKK');
+
+    controller.decrement('1'); // subtotal 0 → voucher tak memenuhi minimum
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+
+    final ready =
+        container.read(checkoutControllerProvider('1')) as CheckoutReady;
+    expect(ready.voucher, isNull);
+    expect(
+      ready.voucherError?.serverMessage,
+      'Minimum transaksi untuk voucher ini adalah Rp 1.000.000',
+    );
   });
 
   test('checkout tanpa memilih tiket ditolak sebelum memanggil server',
