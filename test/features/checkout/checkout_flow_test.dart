@@ -191,7 +191,21 @@ void main() {
     // Ringkasan dari respons server: total yang harus dibayar.
     expect(find.text('Total bayar'), findsOneWidget);
     expect(find.text('Rp 1.417.500'), findsOneWidget);
-    // Tombol kembali ke katalog tersedia.
+    // Tombol ke order aktif (tiket 10) dan kembali ke katalog tersedia.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('checkoutSuccessOrderActiveButton')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      find.byKey(const Key('checkoutSuccessOrderActiveButton')),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('checkoutSuccessBackButton')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byKey(const Key('checkoutSuccessBackButton')), findsOneWidget);
 
     final request = adapter.requests.last;

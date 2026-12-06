@@ -218,5 +218,34 @@
   "bookmarkRemoved": "Event dihapus dari bookmark.",
   "bookmarkSaved": "Event disimpan ke bookmark.",
   "eventDetailBookmarkSave": "Simpan ke bookmark",
-  "eventDetailBookmarkRemove": "Hapus dari bookmark"
+  "eventDetailBookmarkRemove": "Hapus dari bookmark",
+  "orderActiveTitle": "Pesanan aktif",
+  "orderActiveRefresh": "Segarkan status",
+  "orderActiveRetry": "Coba lagi",
+  "orderActiveEmpty": "Belum ada pesanan aktif. Checkout dari katalog untuk membuat pesanan.",
+  "orderActiveCancelled": "Pesanan dibatalkan. Kuota telah dikembalikan.",
+  "orderActiveBrowseCatalog": "Jelajahi katalog",
+  "orderActiveStatusPending": "Menunggu pembayaran",
+  "orderActiveStatusPaid": "Lunas — tiket telah terbit",
+  "orderActiveDeadline": "Batas pembayaran {deadline}",
+  "@orderActiveDeadline": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "orderActiveItems": "Rincian tiket",
+  "orderActivePay": "Bayar (mock)",
+  "orderActivePaying": "Memproses pembayaran…",
+  "orderActiveCancel": "Batalkan pesanan",
+  "orderActiveCancelling": "Membatalkan…",
+  "orderActiveCancelTitle": "Batalkan pesanan?",
+  "orderActiveCancelBody": "Kuota tiket dan voucher akan dikembalikan. Pesanan tidak dapat dipulihkan.",
+  "orderActiveCancelYes": "Batalkan",
+  "orderActiveCancelNo": "Kembali",
+  "orderActivePaidHint": "Pesanan lunas. Tiket telah diterbitkan dan kuitansi tersedia.",
+  "orderActiveReceipt": "Lihat kuitansi",
+  "orderActiveReceiptLoading": "Memuat kuitansi…",
+  "orderActiveReceiptTitle": "Kuitansi pembayaran"
 }

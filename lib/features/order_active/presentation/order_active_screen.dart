@@ -1,0 +1,651 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/network/api_exception.dart';
+import '../../../core/presentation/currency_format.dart';
+import '../../../core/presentation/error_message.dart';
+import '../../../core/router/app_routes.dart';
+import '../../checkout/presentation/price_row.dart';
+import '../data/order_active_models.dart';
+import 'order_active_controller.dart';
+
+/// Layar order aktif + bayar mock + sinkronisasi + kuitansi + batal (tiket 10).
+///
+/// - Detail & total dari `GET /users/active-order`.
+/// - Tombol bayar memicu mock payment (dev mode) — status jadi paid.
+/// - Tombol refresh / polling auto untuk sinkronisasi ke Xendit (refresh manual).
+/// - Setelah paid, kuitansi dapat dibuka.
+/// - Sebelum bayar dapat dibatalkan.
+class OrderActiveScreen extends ConsumerStatefulWidget {
+  const OrderActiveScreen({super.key});
+
+  @override
+  ConsumerState<OrderActiveScreen> createState() => _OrderActiveScreenState();
+}
+
+class _OrderActiveScreenState extends ConsumerState<OrderActiveScreen> {
+  bool _pollingStarted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(orderActiveControllerProvider.notifier).load();
+    });
+  }
+
+  @override
+  void dispose() {
+    try {
+      ref.read(orderActiveControllerProvider.notifier).stopPolling();
+    } catch (_) {
+      // Provider sudah dispose — timer dibersihkan via ref.onDispose
+    }
+    _pollingStarted = false;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(orderActiveControllerProvider);
+
+    // Polling status pembayaran sesuai spec "refresh manual/polling":
+    // mulai otomatis ketika order pending, berhenti saat paid/cancel/empty.
+    ref.listen<ActiveOrderState>(orderActiveControllerProvider, (_, next) {
+      if (next is ActiveOrderReady && next.isPending && !_pollingStarted) {
+        _pollingStarted = true;
+        ref.read(orderActiveControllerProvider.notifier).startPolling();
+      }
+      if (next is! ActiveOrderReady) {
+        if (_pollingStarted) {
+          _pollingStarted = false;
+          try {
+            ref.read(orderActiveControllerProvider.notifier).stopPolling();
+          } catch (_) {}
+        }
+      } else if (!next.isPending && _pollingStarted) {
+        _pollingStarted = false;
+        try {
+          ref.read(orderActiveControllerProvider.notifier).stopPolling();
+        } catch (_) {}
+      }
+    });
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.orderActiveTitle),
+        actions: state is ActiveOrderReady
+            ? [
+                IconButton(
+                  key: const Key('orderActiveRefreshButton'),
+                  onPressed: state.syncing
+                      ? null
+                      : () => ref
+                            .read(orderActiveControllerProvider.notifier)
+                            .refresh(),
+                  icon: state.syncing
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.refresh),
+                  tooltip: l10n.orderActiveRefresh,
+                ),
+              ]
+            : null,
+      ),
+      body: switch (state) {
+        ActiveOrderLoading() => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        ActiveOrderEmpty() => _EmptyView(l10n: l10n),
+        ActiveOrderLoadFailed(:final kind) => _ErrorView(
+          kind: kind,
+          onRetry: () =>
+              ref.read(orderActiveControllerProvider.notifier).retry(),
+        ),
+        ActiveOrderCancelled() => _EmptyView(
+          l10n: l10n,
+          message: l10n.orderActiveCancelled,
+        ),
+        ActiveOrderReady() => _ReadyBody(state: state),
+      },
+    );
+  }
+}
+
+class _EmptyView extends StatelessWidget {
+  const _EmptyView({required this.l10n, this.message});
+
+  final AppLocalizations l10n;
+  final String? message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.receipt_long_outlined, size: 48),
+            const SizedBox(height: 12),
+            Text(
+              message ?? l10n.orderActiveEmpty,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            FilledButton.tonal(
+              key: const Key('orderActiveBrowseButton'),
+              onPressed: () => context.go(AppRoutes.catalog),
+              child: Text(l10n.orderActiveBrowseCatalog),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ErrorView extends StatelessWidget {
+  const _ErrorView({required this.kind, required this.onRetry});
+
+  final ApiExceptionKind kind;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.cloud_off_outlined, size: 48),
+            const SizedBox(height: 12),
+            ErrorMessage(apiErrorText(kind, l10n)),
+            const SizedBox(height: 16),
+            FilledButton(
+              key: const Key('orderActiveRetryButton'),
+              onPressed: onRetry,
+              child: Text(l10n.orderActiveRetry),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ReadyBody extends ConsumerWidget {
+  const _ReadyBody({required this.state});
+
+  final ActiveOrderReady state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final order = state.order;
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        _StatusCard(order: order),
+        if (state.syncError != null) ...[
+          const SizedBox(height: 8),
+          ErrorMessage(_rejectionText(state.syncError!, l10n)),
+        ],
+        const SizedBox(height: 12),
+        if (order.resolvedEventName.isNotEmpty) ...[
+          Text(
+            order.resolvedEventName,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 2),
+        ],
+        Text(
+          order.orderCode,
+          key: const Key('orderActiveOrderCode'),
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.5,
+          ),
+        ),
+        if (order.paymentExpiresAt != null) ...[
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Icon(
+                Icons.schedule,
+                size: 16,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  _deadlineText(order.paymentExpiresAt!, l10n),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+        const SizedBox(height: 16),
+        Text(
+          l10n.orderActiveItems,
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 8),
+        for (final item in order.items)
+          _ItemRow(
+            key: Key('orderActiveItem_${item.resolvedCategoryId}'),
+            item: item,
+          ),
+        const SizedBox(height: 16),
+        _TotalsCard(order: order),
+        const SizedBox(height: 24),
+        if (state.isPending) ...[
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              key: const Key('orderActivePayButton'),
+              onPressed: state.paying || state.cancelling
+                  ? null
+                  : () => ref.read(orderActiveControllerProvider.notifier).pay(),
+              child: Text(
+                state.paying ? l10n.orderActivePaying : l10n.orderActivePay,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              key: const Key('orderActiveCancelButton'),
+              onPressed: state.cancelling || state.paying
+                  ? null
+                  : () => _confirmCancel(context, ref),
+              child: Text(
+                state.cancelling
+                    ? l10n.orderActiveCancelling
+                    : l10n.orderActiveCancel,
+              ),
+            ),
+          ),
+          if (state.payError != null) ...[
+            const SizedBox(height: 8),
+            ErrorMessage(_rejectionText(state.payError!, l10n)),
+          ],
+          if (state.cancelError != null) ...[
+            const SizedBox(height: 8),
+            ErrorMessage(_rejectionText(state.cancelError!, l10n)),
+          ],
+        ],
+        if (state.isPaid) ...[
+          const SizedBox(height: 8),
+          _PaidBadge(l10n: l10n),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.tonal(
+              key: const Key('orderActiveReceiptButton'),
+              onPressed: state.receiptLoading
+                  ? null
+                  : () => ref
+                        .read(orderActiveControllerProvider.notifier)
+                        .loadReceipt(),
+              child: Text(
+                state.receiptLoading
+                    ? l10n.orderActiveReceiptLoading
+                    : l10n.orderActiveReceipt,
+              ),
+            ),
+          ),
+          if (state.receiptError != null) ...[
+            const SizedBox(height: 8),
+            ErrorMessage(_rejectionText(state.receiptError!, l10n)),
+          ],
+          if (state.receipt != null) ...[
+            const SizedBox(height: 12),
+            _ReceiptCard(receipt: state.receipt!),
+          ],
+        ],
+        const SizedBox(height: 24),
+      ],
+    );
+  }
+
+  Future<void> _confirmCancel(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.orderActiveCancelTitle),
+        content: Text(l10n.orderActiveCancelBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.orderActiveCancelNo),
+          ),
+          FilledButton(
+            key: const Key('orderActiveConfirmCancelButton'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.orderActiveCancelYes),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    if (!context.mounted) return;
+    await ref.read(orderActiveControllerProvider.notifier).cancel();
+  }
+}
+
+class _StatusCard extends StatelessWidget {
+  const _StatusCard({required this.order});
+
+  final ActiveOrder order;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isPaid = order.isPaid;
+    final isPending = order.isPending;
+
+    final statusLabel = isPaid
+        ? l10n.orderActiveStatusPaid
+        : isPending
+        ? l10n.orderActiveStatusPending
+        : order.status;
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: isPaid
+            ? theme.colorScheme.primaryContainer.withValues(alpha: 0.5)
+            : theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            isPaid ? Icons.check_circle : Icons.schedule,
+            color: isPaid
+                ? theme.colorScheme.primary
+                : theme.colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              statusLabel,
+              key: const Key('orderActiveStatus'),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: isPaid ? theme.colorScheme.primary : null,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ItemRow extends StatelessWidget {
+  const _ItemRow({required this.item, super.key});
+
+  final OrderLineItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.resolvedCategoryName,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  '${item.qty} × ${formatRupiah(item.resolvedPrice)}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Text(
+            formatRupiah(item.resolvedSubtotal),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TotalsCard extends StatelessWidget {
+  const _TotalsCard({required this.order});
+
+  final ActiveOrder order;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          PriceRow(label: l10n.checkoutSubtotal, value: order.totalAmount),
+          if (order.discountAmount > 0) ...[
+            const SizedBox(height: 6),
+            PriceRow(
+              label: l10n.checkoutDiscount,
+              value: order.discountAmount,
+              prefixed: true,
+              color: theme.colorScheme.primary,
+            ),
+          ],
+          const SizedBox(height: 6),
+          PriceRow(
+            label: l10n.checkoutPlatformFee,
+            value: order.platformFee,
+          ),
+          Divider(
+            height: 16,
+            thickness: 1,
+            color: theme.colorScheme.outlineVariant,
+          ),
+          PriceRow(
+            label: l10n.checkoutTotal,
+            value: order.finalAmount,
+            emphasized: true,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PaidBadge extends StatelessWidget {
+  const _PaidBadge({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Icon(Icons.verified, size: 18, color: theme.colorScheme.primary),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            l10n.orderActivePaidHint,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.primary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ReceiptCard extends StatelessWidget {
+  const _ReceiptCard({required this.receipt});
+
+  final OrderReceipt receipt;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Container(
+      key: const Key('orderActiveReceiptCard'),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.receipt_long, size: 18, color: theme.colorScheme.primary),
+              const SizedBox(width: 8),
+              Text(
+                l10n.orderActiveReceiptTitle,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            receipt.orderCode,
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.3,
+            ),
+          ),
+          if (receipt.paymentMethod != null || receipt.paymentChannel != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              _paymentMethodText(receipt),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+          if (receipt.paidAt != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              DateFormat.yMMMMd(l10n.localeName)
+                  .add_Hm()
+                  .format(receipt.paidAt!.toLocal()),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          for (final item in receipt.items)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${item.resolvedCategoryName} × ${item.qty}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                  Text(
+                    formatRupiah(item.resolvedSubtotal),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          Divider(
+            height: 16,
+            color: theme.colorScheme.outlineVariant,
+          ),
+          PriceRow(label: l10n.checkoutSubtotal, value: receipt.totalAmount),
+          if (receipt.discountAmount > 0) ...[
+            const SizedBox(height: 6),
+            PriceRow(
+              label: l10n.checkoutDiscount,
+              value: receipt.discountAmount,
+              prefixed: true,
+              color: theme.colorScheme.primary,
+            ),
+          ],
+          const SizedBox(height: 6),
+          PriceRow(label: l10n.checkoutPlatformFee, value: receipt.platformFee),
+          Divider(height: 16, color: theme.colorScheme.outlineVariant),
+          PriceRow(
+            label: l10n.checkoutTotal,
+            value: receipt.finalAmount,
+            emphasized: true,
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _paymentMethodText(OrderReceipt r) {
+    final parts = <String>[
+      if (r.paymentMethod != null && r.paymentMethod!.trim().isNotEmpty)
+        r.paymentMethod!,
+      if (r.paymentChannel != null && r.paymentChannel!.trim().isNotEmpty)
+        r.paymentChannel!,
+    ];
+    return parts.join(' • ');
+  }
+}
+
+String _deadlineText(DateTime expiresAt, AppLocalizations l10n) {
+  final local = expiresAt.toLocal();
+  final fmt = DateFormat.yMMMMd(l10n.localeName).add_Hm().format(local);
+  return l10n.orderActiveDeadline(fmt);
+}
+
+String _rejectionText(ActiveOrderRejection r, AppLocalizations l10n) =>
+    r.serverMessage ?? apiErrorText(r.kind, l10n);

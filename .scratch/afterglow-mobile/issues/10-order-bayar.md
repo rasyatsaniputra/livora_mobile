@@ -4,11 +4,11 @@
 
 **Blocked by:** 09 (Checkout + voucher).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Layar order aktif menampilkan detail & total dari endpoint order aktif
-- [ ] Bayar mock mengubah status menjadi paid
-- [ ] Sinkronisasi status (manual refresh atau polling) berfungsi
-- [ ] Kuitansi dapat dibuka setelah paid
-- [ ] Pembatalan order sebelum bayar berfungsi
-- [ ] Test alur bayar & batal lewat seam HTTP
+- [x] Layar order aktif menampilkan detail & total dari endpoint order aktif
+- [x] Bayar mock mengubah status menjadi paid
+- [x] Sinkronisasi status (manual refresh atau polling) berfungsi
+- [x] Kuitansi dapat dibuka setelah paid
+- [x] Pembatalan order sebelum bayar berfungsi
+- [x] Test alur bayar & batal lewat seam HTTP

@@ -71,6 +71,15 @@ class CheckoutSuccessScreen extends StatelessWidget {
           const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
+            child: FilledButton(
+              key: const Key('checkoutSuccessOrderActiveButton'),
+              onPressed: () => context.go(AppRoutes.orderActive),
+              child: Text(l10n.orderActiveTitle),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
             child: FilledButton.tonal(
               key: const Key('checkoutSuccessBackButton'),
               onPressed: () => context.go(AppRoutes.catalog),

@@ -4,7 +4,7 @@
 
 **Blocked by:** 07 (Detail event + profil organizer).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] Pilih jumlah tiket per kategori dengan validasi kuota
 - [x] Validasi voucher: diskon tampil bila valid; pesan alasan bila ditolak
