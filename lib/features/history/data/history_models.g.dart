@@ -169,6 +169,35 @@ Map<String, dynamic> _$HistoryReceiptToJson(_HistoryReceipt instance) =>
       'items': instance.items,
     };
 
+_RefundItem _$RefundItemFromJson(Map<String, dynamic> json) => _RefundItem(
+  id: idFromJson(json['id']),
+  orderCode: json['order_code'] as String? ?? '',
+  eventName: json['event_name'] as String?,
+  eventNameAlt: json['nama_event'] as String?,
+  amount: json['amount'] == null ? 0 : intFromJson(json['amount']),
+  refundAmountAlt: json['refund_amount'] == null
+      ? 0
+      : intFromJson(json['refund_amount']),
+  status: json['status'] as String? ?? '',
+  createdAt: dateFromJson(json['created_at']),
+  processedAt: dateFromJson(json['processed_at']),
+  completedAt: dateFromJson(json['completed_at']),
+);
+
+Map<String, dynamic> _$RefundItemToJson(_RefundItem instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'order_code': instance.orderCode,
+      'event_name': instance.eventName,
+      'nama_event': instance.eventNameAlt,
+      'amount': instance.amount,
+      'refund_amount': instance.refundAmountAlt,
+      'status': instance.status,
+      'created_at': instance.createdAt?.toIso8601String(),
+      'processed_at': instance.processedAt?.toIso8601String(),
+      'completed_at': instance.completedAt?.toIso8601String(),
+    };
+
 _HistoryResendResult _$HistoryResendResultFromJson(Map<String, dynamic> json) =>
     _HistoryResendResult(
       orderCode: json['order_code'] as String? ?? '',

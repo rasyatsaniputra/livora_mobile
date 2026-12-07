@@ -330,5 +330,31 @@
   "historyDetailResendBody": "E-tickets and receipt will be resent to your email.",
   "historyDetailResendYes": "Resend",
   "historyDetailResendNo": "Cancel",
-  "historyDetailResendSuccess": "E-tickets resent to your email."
+  "historyDetailResendSuccess": "E-tickets resent to your email.",
+  "refundTitle": "Refund status",
+  "refundRefresh": "Refresh refunds",
+  "refundRetry": "Try again",
+  "refundEmptyTitle": "No refunds yet",
+  "refundEmptyBody": "Refunds appear here when an organizer cancels an event.",
+  "refundStatusPending": "Being processed",
+  "refundStatusCompleted": "Completed",
+  "refundStatusUnknown": "Unknown status",
+  "refundAmountLabel": "Amount refunded",
+  "refundOrderLabel": "Order",
+  "refundRequestedAt": "Requested {date}",
+  "@refundRequestedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "refundProcessedAt": "Completed {date}",
+  "@refundProcessedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

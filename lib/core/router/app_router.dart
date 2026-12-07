@@ -15,6 +15,7 @@ import '../../features/e_ticket/presentation/ticket_detail_screen.dart';
 import '../../features/e_ticket/presentation/ticket_list_screen.dart';
 import '../../features/history/presentation/history_detail_screen.dart';
 import '../../features/history/presentation/history_list_screen.dart';
+import '../../features/history/presentation/refund_list_screen.dart';
 import '../../features/order_active/presentation/order_active_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../presentation/placeholder_screen.dart';
@@ -87,6 +88,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.historyDetail,
         builder: (context, state) =>
             HistoryDetailScreen(orderCode: state.pathParameters['code']!),
+      ),
+      // Refund (tiket 14) — status dana untuk event yang dibatalkan.
+      GoRoute(
+        path: AppRoutes.refunds,
+        builder: (context, state) => const RefundListScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _ShellScaffold(shell: shell),

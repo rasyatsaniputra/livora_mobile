@@ -173,6 +173,64 @@ extension HistoryReceiptX on HistoryReceipt {
   }
 }
 
+/// Tahap pengembalian dana yang dibedakan jelas di layar refund (issue 14).
+/// Status backend beragam (`pending`/`processing` vs `completed`/`processed`),
+/// pemetaannya disatukan di sini agar UI tidak menebak-nebak.
+enum RefundStage { pending, completed, unknown }
+
+/// Satu antrean refund dari `GET /users/refunds` (issue 14).
+@freezed
+abstract class RefundItem with _$RefundItem {
+  const factory RefundItem({
+    @JsonKey(fromJson: idFromJson) String? id,
+    @JsonKey(name: 'order_code') @Default('') String orderCode,
+    @JsonKey(name: 'event_name') String? eventName,
+    @JsonKey(name: 'nama_event') String? eventNameAlt,
+    @JsonKey(name: 'amount', fromJson: intFromJson) @Default(0) int amount,
+    @JsonKey(name: 'refund_amount', fromJson: intFromJson) @Default(0)
+    int refundAmountAlt,
+    @Default('') String status,
+    @JsonKey(name: 'created_at', fromJson: dateFromJson) DateTime? createdAt,
+    @JsonKey(name: 'processed_at', fromJson: dateFromJson) DateTime? processedAt,
+    @JsonKey(name: 'completed_at', fromJson: dateFromJson) DateTime? completedAt,
+  }) = _RefundItem;
+
+  factory RefundItem.fromJson(Map<String, Object?> json) =>
+      _$RefundItemFromJson(json);
+}
+
+extension RefundItemX on RefundItem {
+  String get resolvedEventName {
+    if (eventName != null && eventName!.trim().isNotEmpty) return eventName!;
+    if (eventNameAlt != null && eventNameAlt!.trim().isNotEmpty) {
+      return eventNameAlt!;
+    }
+    return '';
+  }
+
+  int get resolvedAmount => amount > 0 ? amount : refundAmountAlt;
+
+  DateTime? get resolvedProcessedAt => processedAt ?? completedAt;
+
+  /// Admin menandai refund selesai lewat `POST /admin/refunds/{id}/process`,
+  /// sehingga `processed` dan `completed` sama-sama berarti dana kembali.
+  RefundStage get stage => switch (status.toLowerCase()) {
+        'pending' || 'processing' || 'queued' || 'in_progress' =>
+          RefundStage.pending,
+        'completed' ||
+        'processed' ||
+        'success' ||
+        'succeeded' ||
+        'done' ||
+        'refunded' =>
+          RefundStage.completed,
+        _ => RefundStage.unknown,
+      };
+
+  bool get isPending => stage == RefundStage.pending;
+  bool get isCompleted => stage == RefundStage.completed;
+}
+
 /// Respons `POST /orders/{code}/resend` — berisi pesan sukses.
 @freezed
 abstract class HistoryResendResult with _$HistoryResendResult {

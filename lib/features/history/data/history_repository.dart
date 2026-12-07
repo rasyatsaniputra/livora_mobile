@@ -64,6 +64,20 @@ class HistoryRepository {
     throw ApiException(ApiExceptionKind.server);
   }
 
+  /// Daftar refund customer — menunggu diproses maupun yang sudah selesai.
+  Future<List<RefundItem>> fetchRefunds() async {
+    final response = await client.get<Object?>('/users/refunds');
+    // HTTP 200 dengan `success: false` adalah penolakan, bukan daftar kosong —
+    // kalau tidak dicek, layar akan salah menampilkan empty state.
+    if (response is Map<String, Object?> && response['success'] == false) {
+      throw ApiException(
+        ApiExceptionKind.request,
+        serverMessage: response['message'] as String?,
+      );
+    }
+    return _parseList(_asList(envelopeData(response)), RefundItem.fromJson);
+  }
+
   /// Kirim ulang e-tiket ke email pembeli (POST resend).
   Future<HistoryResendResult> resendEticket(String orderCode) async {
     final response = await client.post<Object?>(

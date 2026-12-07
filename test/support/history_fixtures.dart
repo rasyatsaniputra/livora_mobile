@@ -150,4 +150,53 @@ Map<String, Object?> resendResponse({
       },
     };
 
+// Respons GET /users/refunds (issue 14) — status `pending` = menunggu
+// diproses organizer/admin, `completed` = dana sudah dikembalikan.
+Map<String, Object?> refundJson({
+  String id = '1',
+  String orderCode = 'ORD-20261128-A1B2C3D4',
+  String? eventName = 'Soundtix Fest 2026: The Grand Stage',
+  int amount = 1417500,
+  String status = 'pending',
+  String? createdAt = '2026-11-28T10:00:00.000Z',
+  String? processedAt,
+}) =>
+    {
+      'id': id,
+      'order_code': orderCode,
+      'event_name': ?eventName,
+      'nama_event': ?eventName,
+      'amount': amount,
+      'refund_amount': amount,
+      'status': status,
+      'created_at': ?createdAt,
+      'processed_at': ?processedAt,
+    };
+
+Map<String, Object?> refundListResponse([
+  List<Map<String, Object?>>? refunds,
+]) =>
+    {
+      'success': true,
+      'message': 'Riwayat pengembalian dana',
+      'data': refunds ??
+          [
+            refundJson(),
+            refundJson(
+              id: '2',
+              orderCode: 'ORD-20261129-X9Y8Z7W6',
+              eventName: 'AFTERGLOW Live 2026',
+              amount: 800000,
+              status: 'completed',
+              processedAt: '2026-12-01T09:00:00.000Z',
+            ),
+          ],
+    };
+
+Map<String, Object?> refundEmptyResponse() => {
+      'success': true,
+      'message': 'Tidak ada refund',
+      'data': <Object?>[],
+    };
+
 

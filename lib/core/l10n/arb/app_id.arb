@@ -330,5 +330,31 @@
   "historyDetailResendBody": "E-tiket dan kuitansi akan dikirim ulang ke email kamu.",
   "historyDetailResendYes": "Kirim ulang",
   "historyDetailResendNo": "Batal",
-  "historyDetailResendSuccess": "E-tiket berhasil dikirim ulang ke email kamu."
+  "historyDetailResendSuccess": "E-tiket berhasil dikirim ulang ke email kamu.",
+  "refundTitle": "Status refund",
+  "refundRefresh": "Segarkan refund",
+  "refundRetry": "Coba lagi",
+  "refundEmptyTitle": "Belum ada refund",
+  "refundEmptyBody": "Refund muncul di sini saat event dibatalkan organizer.",
+  "refundStatusPending": "Menunggu diproses",
+  "refundStatusCompleted": "Selesai",
+  "refundStatusUnknown": "Status tidak diketahui",
+  "refundAmountLabel": "Dana dikembalikan",
+  "refundOrderLabel": "Pesanan",
+  "refundRequestedAt": "Diajukan {date}",
+  "@refundRequestedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "refundProcessedAt": "Selesai {date}",
+  "@refundProcessedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }
