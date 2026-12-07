@@ -727,4 +727,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyDetailResendSuccess => 'E-tickets resent to your email.';
+
+  @override
+  String get refundTitle => 'Refund status';
+
+  @override
+  String get refundRefresh => 'Refresh refunds';
+
+  @override
+  String get refundRetry => 'Try again';
+
+  @override
+  String get refundEmptyTitle => 'No refunds yet';
+
+  @override
+  String get refundEmptyBody =>
+      'Refunds appear here when an organizer cancels an event.';
+
+  @override
+  String get refundStatusPending => 'Being processed';
+
+  @override
+  String get refundStatusCompleted => 'Completed';
+
+  @override
+  String get refundStatusUnknown => 'Unknown status';
+
+  @override
+  String get refundAmountLabel => 'Amount refunded';
+
+  @override
+  String get refundOrderLabel => 'Order';
+
+  @override
+  String refundRequestedAt(String date) {
+    return 'Requested $date';
+  }
+
+  @override
+  String refundProcessedAt(String date) {
+    return 'Completed $date';
+  }
 }

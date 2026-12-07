@@ -1441,6 +1441,78 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'E-tiket berhasil dikirim ulang ke email kamu.'**
   String get historyDetailResendSuccess;
+
+  /// No description provided for @refundTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Status refund'**
+  String get refundTitle;
+
+  /// No description provided for @refundRefresh.
+  ///
+  /// In id, this message translates to:
+  /// **'Segarkan refund'**
+  String get refundRefresh;
+
+  /// No description provided for @refundRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get refundRetry;
+
+  /// No description provided for @refundEmptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada refund'**
+  String get refundEmptyTitle;
+
+  /// No description provided for @refundEmptyBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Refund muncul di sini saat event dibatalkan organizer.'**
+  String get refundEmptyBody;
+
+  /// No description provided for @refundStatusPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu diproses'**
+  String get refundStatusPending;
+
+  /// No description provided for @refundStatusCompleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai'**
+  String get refundStatusCompleted;
+
+  /// No description provided for @refundStatusUnknown.
+  ///
+  /// In id, this message translates to:
+  /// **'Status tidak diketahui'**
+  String get refundStatusUnknown;
+
+  /// No description provided for @refundAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dana dikembalikan'**
+  String get refundAmountLabel;
+
+  /// No description provided for @refundOrderLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesanan'**
+  String get refundOrderLabel;
+
+  /// No description provided for @refundRequestedAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Diajukan {date}'**
+  String refundRequestedAt(String date);
+
+  /// No description provided for @refundProcessedAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai {date}'**
+  String refundProcessedAt(String date);
 }
 
 class _AppLocalizationsDelegate

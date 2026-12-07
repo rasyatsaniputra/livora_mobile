@@ -4,9 +4,9 @@
 
 **Blocked by:** 13 (Riwayat order + kuitansi + resend e-tiket).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Daftar status refund tampil dari API
-- [ ] State menunggu diproses vs selesai dibedakan jelas
-- [ ] Empty state saat tidak ada refund
-- [ ] Test daftar refund lewat seam HTTP
+- [x] Daftar status refund tampil dari API
+- [x] State menunggu diproses vs selesai dibedakan jelas
+- [x] Empty state saat tidak ada refund
+- [x] Test daftar refund lewat seam HTTP

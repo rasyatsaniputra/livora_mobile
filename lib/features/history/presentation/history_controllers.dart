@@ -226,4 +226,57 @@ final historyDetailControllerProvider =
   HistoryDetailController.new,
 );
 
+// ------------------------------------------------------------
+// Daftar refund (issue 14)
+// ------------------------------------------------------------
+
+sealed class RefundListState {
+  const RefundListState();
+}
+
+final class RefundListLoading extends RefundListState {
+  const RefundListLoading();
+}
+
+final class RefundListFailed extends RefundListState {
+  const RefundListFailed(this.kind);
+
+  final ApiExceptionKind kind;
+}
+
+final class RefundListReady extends RefundListState {
+  const RefundListReady(this.refunds);
+
+  final List<RefundItem> refunds;
+}
+
+class RefundListController extends Notifier<RefundListState> {
+  @override
+  RefundListState build() => const RefundListLoading();
+
+  HistoryRepository get _repo => ref.read(historyRepositoryProvider);
+
+  Future<void> load() async {
+    state = const RefundListLoading();
+    try {
+      final refunds = await _repo.fetchRefunds();
+      if (!ref.mounted) return;
+      state = RefundListReady(refunds);
+    } on ApiException catch (e) {
+      if (!ref.mounted) return;
+      state = RefundListFailed(e.kind);
+    } on Exception {
+      if (!ref.mounted) return;
+      state = const RefundListFailed(ApiExceptionKind.request);
+    }
+  }
+
+  Future<void> retry() => load();
+}
+
+final refundListControllerProvider =
+    NotifierProvider<RefundListController, RefundListState>(
+  RefundListController.new,
+);
+
 

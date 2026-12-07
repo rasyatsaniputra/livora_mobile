@@ -32,6 +32,9 @@ abstract final class AppRoutes {
   static const ticketDetail = '/tickets/detail';
   static const historyDetail = '/history/detail/:code';
 
+  /// Daftar status refund (tiket 14) — dibuka dari tab riwayat.
+  static const refunds = '/history/refunds';
+
   static String checkoutPath(String id) =>
       '/checkout/${Uri.encodeComponent(id)}';
 

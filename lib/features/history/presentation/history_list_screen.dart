@@ -41,6 +41,12 @@ class _HistoryListScreenState extends ConsumerState<HistoryListScreen> {
         title: Text(l10n.historyTitle),
         actions: [
           IconButton(
+            key: const Key('historyRefundsButton'),
+            icon: const Icon(Icons.account_balance_wallet_outlined),
+            tooltip: l10n.refundTitle,
+            onPressed: () => context.push(AppRoutes.refunds),
+          ),
+          IconButton(
             key: const Key('historyRefreshButton'),
             icon: const Icon(Icons.refresh),
             tooltip: l10n.historyRefresh,

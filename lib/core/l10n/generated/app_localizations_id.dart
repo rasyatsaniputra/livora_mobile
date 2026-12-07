@@ -727,4 +727,45 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get historyDetailResendSuccess =>
       'E-tiket berhasil dikirim ulang ke email kamu.';
+
+  @override
+  String get refundTitle => 'Status refund';
+
+  @override
+  String get refundRefresh => 'Segarkan refund';
+
+  @override
+  String get refundRetry => 'Coba lagi';
+
+  @override
+  String get refundEmptyTitle => 'Belum ada refund';
+
+  @override
+  String get refundEmptyBody =>
+      'Refund muncul di sini saat event dibatalkan organizer.';
+
+  @override
+  String get refundStatusPending => 'Menunggu diproses';
+
+  @override
+  String get refundStatusCompleted => 'Selesai';
+
+  @override
+  String get refundStatusUnknown => 'Status tidak diketahui';
+
+  @override
+  String get refundAmountLabel => 'Dana dikembalikan';
+
+  @override
+  String get refundOrderLabel => 'Pesanan';
+
+  @override
+  String refundRequestedAt(String date) {
+    return 'Diajukan $date';
+  }
+
+  @override
+  String refundProcessedAt(String date) {
+    return 'Selesai $date';
+  }
 }

@@ -1238,6 +1238,303 @@ as List<HistoryLineItem>,
 
 
 /// @nodoc
+mixin _$RefundItem {
+
+@JsonKey(fromJson: idFromJson) String? get id;@JsonKey(name: 'order_code') String get orderCode;@JsonKey(name: 'event_name') String? get eventName;@JsonKey(name: 'nama_event') String? get eventNameAlt;@JsonKey(name: 'amount', fromJson: intFromJson) int get amount;@JsonKey(name: 'refund_amount', fromJson: intFromJson) int get refundAmountAlt; String get status;@JsonKey(name: 'created_at', fromJson: dateFromJson) DateTime? get createdAt;@JsonKey(name: 'processed_at', fromJson: dateFromJson) DateTime? get processedAt;@JsonKey(name: 'completed_at', fromJson: dateFromJson) DateTime? get completedAt;
+/// Create a copy of RefundItem
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RefundItemCopyWith<RefundItem> get copyWith => _$RefundItemCopyWithImpl<RefundItem>(this as RefundItem, _$identity);
+
+  /// Serializes this RefundItem to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as RefundItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RefundItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.orderCode, _this.orderCode) || other.orderCode == _this.orderCode)&&(identical(other.eventName, _this.eventName) || other.eventName == _this.eventName)&&(identical(other.eventNameAlt, _this.eventNameAlt) || other.eventNameAlt == _this.eventNameAlt)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.refundAmountAlt, _this.refundAmountAlt) || other.refundAmountAlt == _this.refundAmountAlt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.processedAt, _this.processedAt) || other.processedAt == _this.processedAt)&&(identical(other.completedAt, _this.completedAt) || other.completedAt == _this.completedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as RefundItem;
+  return Object.hash(runtimeType,_this.id,_this.orderCode,_this.eventName,_this.eventNameAlt,_this.amount,_this.refundAmountAlt,_this.status,_this.createdAt,_this.processedAt,_this.completedAt);
+}
+
+@override
+String toString() {
+  final _this = this as RefundItem;
+  return 'RefundItem(id: ${_this.id}, orderCode: ${_this.orderCode}, eventName: ${_this.eventName}, eventNameAlt: ${_this.eventNameAlt}, amount: ${_this.amount}, refundAmountAlt: ${_this.refundAmountAlt}, status: ${_this.status}, createdAt: ${_this.createdAt}, processedAt: ${_this.processedAt}, completedAt: ${_this.completedAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $RefundItemCopyWith<$Res>  {
+  factory $RefundItemCopyWith(RefundItem value, $Res Function(RefundItem) _then) = _$RefundItemCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(fromJson: idFromJson) String? id,@JsonKey(name: 'order_code') String orderCode,@JsonKey(name: 'event_name') String? eventName,@JsonKey(name: 'nama_event') String? eventNameAlt,@JsonKey(name: 'amount', fromJson: intFromJson) int amount,@JsonKey(name: 'refund_amount', fromJson: intFromJson) int refundAmountAlt, String status,@JsonKey(name: 'created_at', fromJson: dateFromJson) DateTime? createdAt,@JsonKey(name: 'processed_at', fromJson: dateFromJson) DateTime? processedAt,@JsonKey(name: 'completed_at', fromJson: dateFromJson) DateTime? completedAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$RefundItemCopyWithImpl<$Res>
+    implements $RefundItemCopyWith<$Res> {
+  _$RefundItemCopyWithImpl(this._self, this._then);
+
+  final RefundItem _self;
+  final $Res Function(RefundItem) _then;
+
+/// Create a copy of RefundItem
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? orderCode = null,Object? eventName = freezed,Object? eventNameAlt = freezed,Object? amount = null,Object? refundAmountAlt = null,Object? status = null,Object? createdAt = freezed,Object? processedAt = freezed,Object? completedAt = freezed,}) {
+  return _then(RefundItem(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,orderCode: null == orderCode ? _self.orderCode : orderCode // ignore: cast_nullable_to_non_nullable
+as String,eventName: freezed == eventName ? _self.eventName : eventName // ignore: cast_nullable_to_non_nullable
+as String?,eventNameAlt: freezed == eventNameAlt ? _self.eventNameAlt : eventNameAlt // ignore: cast_nullable_to_non_nullable
+as String?,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as int,refundAmountAlt: null == refundAmountAlt ? _self.refundAmountAlt : refundAmountAlt // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,processedAt: freezed == processedAt ? _self.processedAt : processedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,completedAt: freezed == completedAt ? _self.completedAt : completedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [RefundItem].
+extension RefundItemPatterns on RefundItem {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _RefundItem value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _RefundItem() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _RefundItem value)  $default,){
+final _that = this;
+switch (_that) {
+case _RefundItem():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _RefundItem value)?  $default,){
+final _that = this;
+switch (_that) {
+case _RefundItem() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: idFromJson)  String? id, @JsonKey(name: 'order_code')  String orderCode, @JsonKey(name: 'event_name')  String? eventName, @JsonKey(name: 'nama_event')  String? eventNameAlt, @JsonKey(name: 'amount', fromJson: intFromJson)  int amount, @JsonKey(name: 'refund_amount', fromJson: intFromJson)  int refundAmountAlt,  String status, @JsonKey(name: 'created_at', fromJson: dateFromJson)  DateTime? createdAt, @JsonKey(name: 'processed_at', fromJson: dateFromJson)  DateTime? processedAt, @JsonKey(name: 'completed_at', fromJson: dateFromJson)  DateTime? completedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _RefundItem() when $default != null:
+return $default(_that.id,_that.orderCode,_that.eventName,_that.eventNameAlt,_that.amount,_that.refundAmountAlt,_that.status,_that.createdAt,_that.processedAt,_that.completedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: idFromJson)  String? id, @JsonKey(name: 'order_code')  String orderCode, @JsonKey(name: 'event_name')  String? eventName, @JsonKey(name: 'nama_event')  String? eventNameAlt, @JsonKey(name: 'amount', fromJson: intFromJson)  int amount, @JsonKey(name: 'refund_amount', fromJson: intFromJson)  int refundAmountAlt,  String status, @JsonKey(name: 'created_at', fromJson: dateFromJson)  DateTime? createdAt, @JsonKey(name: 'processed_at', fromJson: dateFromJson)  DateTime? processedAt, @JsonKey(name: 'completed_at', fromJson: dateFromJson)  DateTime? completedAt)  $default,) {final _that = this;
+switch (_that) {
+case _RefundItem():
+return $default(_that.id,_that.orderCode,_that.eventName,_that.eventNameAlt,_that.amount,_that.refundAmountAlt,_that.status,_that.createdAt,_that.processedAt,_that.completedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: idFromJson)  String? id, @JsonKey(name: 'order_code')  String orderCode, @JsonKey(name: 'event_name')  String? eventName, @JsonKey(name: 'nama_event')  String? eventNameAlt, @JsonKey(name: 'amount', fromJson: intFromJson)  int amount, @JsonKey(name: 'refund_amount', fromJson: intFromJson)  int refundAmountAlt,  String status, @JsonKey(name: 'created_at', fromJson: dateFromJson)  DateTime? createdAt, @JsonKey(name: 'processed_at', fromJson: dateFromJson)  DateTime? processedAt, @JsonKey(name: 'completed_at', fromJson: dateFromJson)  DateTime? completedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _RefundItem() when $default != null:
+return $default(_that.id,_that.orderCode,_that.eventName,_that.eventNameAlt,_that.amount,_that.refundAmountAlt,_that.status,_that.createdAt,_that.processedAt,_that.completedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _RefundItem implements RefundItem {
+  const _RefundItem({@JsonKey(fromJson: idFromJson) this.id, @JsonKey(name: 'order_code') this.orderCode = '', @JsonKey(name: 'event_name') this.eventName, @JsonKey(name: 'nama_event') this.eventNameAlt, @JsonKey(name: 'amount', fromJson: intFromJson) this.amount = 0, @JsonKey(name: 'refund_amount', fromJson: intFromJson) this.refundAmountAlt = 0, this.status = '', @JsonKey(name: 'created_at', fromJson: dateFromJson) this.createdAt, @JsonKey(name: 'processed_at', fromJson: dateFromJson) this.processedAt, @JsonKey(name: 'completed_at', fromJson: dateFromJson) this.completedAt});
+  factory _RefundItem.fromJson(Map<String, dynamic> json) => _$RefundItemFromJson(json);
+
+@override@JsonKey(fromJson: idFromJson) final  String? id;
+@override@JsonKey(name: 'order_code') final  String orderCode;
+@override@JsonKey(name: 'event_name') final  String? eventName;
+@override@JsonKey(name: 'nama_event') final  String? eventNameAlt;
+@override@JsonKey(name: 'amount', fromJson: intFromJson) final  int amount;
+@override@JsonKey(name: 'refund_amount', fromJson: intFromJson) final  int refundAmountAlt;
+@override@JsonKey() final  String status;
+@override@JsonKey(name: 'created_at', fromJson: dateFromJson) final  DateTime? createdAt;
+@override@JsonKey(name: 'processed_at', fromJson: dateFromJson) final  DateTime? processedAt;
+@override@JsonKey(name: 'completed_at', fromJson: dateFromJson) final  DateTime? completedAt;
+
+/// Create a copy of RefundItem
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RefundItemCopyWith<_RefundItem> get copyWith => __$RefundItemCopyWithImpl<_RefundItem>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$RefundItemToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RefundItem&&(identical(other.id, id) || other.id == id)&&(identical(other.orderCode, orderCode) || other.orderCode == orderCode)&&(identical(other.eventName, eventName) || other.eventName == eventName)&&(identical(other.eventNameAlt, eventNameAlt) || other.eventNameAlt == eventNameAlt)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.refundAmountAlt, refundAmountAlt) || other.refundAmountAlt == refundAmountAlt)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.processedAt, processedAt) || other.processedAt == processedAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,orderCode,eventName,eventNameAlt,amount,refundAmountAlt,status,createdAt,processedAt,completedAt);
+}
+
+@override
+String toString() {
+    return 'RefundItem(id: $id, orderCode: $orderCode, eventName: $eventName, eventNameAlt: $eventNameAlt, amount: $amount, refundAmountAlt: $refundAmountAlt, status: $status, createdAt: $createdAt, processedAt: $processedAt, completedAt: $completedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$RefundItemCopyWith<$Res> implements $RefundItemCopyWith<$Res> {
+  factory _$RefundItemCopyWith(_RefundItem value, $Res Function(_RefundItem) _then) = __$RefundItemCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(fromJson: idFromJson) String? id,@JsonKey(name: 'order_code') String orderCode,@JsonKey(name: 'event_name') String? eventName,@JsonKey(name: 'nama_event') String? eventNameAlt,@JsonKey(name: 'amount', fromJson: intFromJson) int amount,@JsonKey(name: 'refund_amount', fromJson: intFromJson) int refundAmountAlt, String status,@JsonKey(name: 'created_at', fromJson: dateFromJson) DateTime? createdAt,@JsonKey(name: 'processed_at', fromJson: dateFromJson) DateTime? processedAt,@JsonKey(name: 'completed_at', fromJson: dateFromJson) DateTime? completedAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$RefundItemCopyWithImpl<$Res>
+    implements _$RefundItemCopyWith<$Res> {
+  __$RefundItemCopyWithImpl(this._self, this._then);
+
+  final _RefundItem _self;
+  final $Res Function(_RefundItem) _then;
+
+/// Create a copy of RefundItem
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? orderCode = null,Object? eventName = freezed,Object? eventNameAlt = freezed,Object? amount = null,Object? refundAmountAlt = null,Object? status = null,Object? createdAt = freezed,Object? processedAt = freezed,Object? completedAt = freezed,}) {
+  return _then(_RefundItem(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,orderCode: null == orderCode ? _self.orderCode : orderCode // ignore: cast_nullable_to_non_nullable
+as String,eventName: freezed == eventName ? _self.eventName : eventName // ignore: cast_nullable_to_non_nullable
+as String?,eventNameAlt: freezed == eventNameAlt ? _self.eventNameAlt : eventNameAlt // ignore: cast_nullable_to_non_nullable
+as String?,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as int,refundAmountAlt: null == refundAmountAlt ? _self.refundAmountAlt : refundAmountAlt // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,processedAt: freezed == processedAt ? _self.processedAt : processedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,completedAt: freezed == completedAt ? _self.completedAt : completedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$HistoryResendResult {
 
 @JsonKey(name: 'order_code') String get orderCode; String get message;
