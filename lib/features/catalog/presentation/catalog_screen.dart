@@ -394,8 +394,16 @@ class _LanguageToggle extends ConsumerWidget {
       tooltip: l10n.changeLanguage,
       icon: const Icon(Icons.language),
       initialValue: locale.languageCode,
-      onSelected: (code) =>
-          ref.read(localeControllerProvider.notifier).setLocale(Locale(code)),
+      onSelected: (code) async {
+        final saved = await ref
+            .read(localeControllerProvider.notifier)
+            .setLocale(Locale(code));
+        if (!saved && context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.errorRequest)),
+          );
+        }
+      },
       itemBuilder: (context) => [
         PopupMenuItem(value: 'id', child: Text(l10n.languageIndonesian)),
         PopupMenuItem(value: 'en', child: Text(l10n.languageEnglish)),

@@ -314,7 +314,7 @@ class _DetailBody extends StatelessWidget {
           const SizedBox(height: 8),
           _InfoCard(
             icon: Icons.place_outlined,
-            label: 'Venue',
+            label: l10n.eventDetailVenue,
             value: ticket.resolvedVenue,
           ),
         ],
@@ -322,7 +322,7 @@ class _DetailBody extends StatelessWidget {
           const SizedBox(height: 8),
           _InfoCard(
             icon: Icons.calendar_today_outlined,
-            label: 'Tanggal',
+            label: l10n.eventDetailDate,
             value: DateFormat.yMMMMd(l10n.localeName)
                 .add_Hm()
                 .format(ticket.resolvedEventStart!.toLocal()),
