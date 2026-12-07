@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/l10n/locale_provider.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/presentation/error_message.dart';
 import '../../../core/presentation/validators.dart';
@@ -169,9 +170,65 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
               ),
             ],
+            const SizedBox(height: 24),
+            const _LanguageSettings(),
           ],
         ),
       },
+    );
+  }
+}
+
+/// Pengaturan bahasa (tiket 15): pilihan ID/EN langsung mengubah locale
+/// aplikasi dan disimpan lewat [LocaleController].
+class _LanguageSettings extends ConsumerWidget {
+  const _LanguageSettings();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = ref.watch(localeControllerProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.changeLanguage,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 8),
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: RadioGroup<String>(
+            groupValue: locale.languageCode,
+            onChanged: (code) async {
+              if (code == null) return;
+              final saved = await ref
+                  .read(localeControllerProvider.notifier)
+                  .setLocale(Locale(code));
+              if (!saved && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.errorRequest)),
+                );
+              }
+            },
+            child: Column(
+              children: [
+                RadioListTile<String>(
+                  key: const Key('languageOptionId'),
+                  value: 'id',
+                  title: Text(l10n.languageIndonesian),
+                ),
+                RadioListTile<String>(
+                  key: const Key('languageOptionEn'),
+                  value: 'en',
+                  title: Text(l10n.languageEnglish),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

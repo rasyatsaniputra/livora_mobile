@@ -6,8 +6,17 @@ import 'core/l10n/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 
-void main() {
-  runApp(const ProviderScope(child: AfterglowApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Bahasa tersimpan dipulihkan sebelum frame pertama — tidak ada kedip ID.
+  final container = ProviderContainer();
+  await container.read(localeControllerProvider.notifier).restore();
+  runApp(
+    UncontrolledProviderScope(
+      container: container,
+      child: const AfterglowApp(),
+    ),
+  );
 }
 
 class AfterglowApp extends ConsumerWidget {
